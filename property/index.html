@@ -187,7 +187,7 @@ body:has(#ov.on) #add{display:none}#add{position:fixed;right:16px;bottom:calc(76
 <body>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v60 · 12 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v61 · 13 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
@@ -788,9 +788,9 @@ function reportView(){const td=uaeToday(),y=td.slice(0,4),m=td.slice(0,7),pm=(()
     const own=X.filter(x=>exGroup(x.cat)==='Building rent'),ex=X.filter(x=>exGroup(x.cat)!=='Building rent'),exP=sm(ex.filter(x=>x.status==='Paid'),'amount'),exU=sm(ex.filter(x=>x.status!=='Paid'),'amount'),ownP=sm(own.filter(x=>x.status==='Paid'),'amount');
     const lf=b.ownerFrom||'2026-11-01',ownDue=ownerSched(b,f>lf?f:lf,t>td?td:t).filter(o=>o.date&&inR(o.date)&&o.date>=lf&&o.date<=td).reduce((s,o)=>s+o.amt,0),ownOwe=Math.max(0,ownDue-sm(ownPaid(b.id,f>lf?f:lf,t>td?td:t),'amount'));
     const pend=S.agreements.filter(a=>abld(a)===b.id).reduce((s,a)=>s+Math.max(0,abal(a)),0);
-    return{b,rent,oth,depIn,depUse,exP,exU,ownP,ownOwe,pend,profit:rent+oth-exP-exU-ownP-ownOwe,cash:rent+oth+depIn-exP-ownP}});
+    return{b,rent,oth,depIn,depUse,exP,exU,ownP,ownOwe,pend,ownAll:Math.max(0,ownLedger(b).owe),profit:rent+oth-exP-exU-ownP-ownOwe,cash:rent+oth+depIn-exP-ownP}});
   const tot=k=>rows.reduce((s,r)=>s+r[k],0),A=v=>v?fmt(v):'–';
-  const lines=[['💵 Rent received','rent'],['Other income','oth'],['🧾 Expenses paid','exP'],['Expenses unpaid','exU',1],['🏢 Owner rent paid','ownP'],['Owner rent still to pay','ownOwe',1],['📈 PROFIT / LOSS','profit',2],['💰 Cash (money in − money out)','cash'],['Deposits received (refundable)','depIn'],['Rent paid from deposit','depUse'],['⏳ Tenants still owe (today)','pend',1]];
+  const lines=[['💵 Rent received','rent'],['Other income','oth'],['🧾 Expenses paid','exP'],['Expenses unpaid','exU',1],['🏢 Owner rent paid','ownP'],['Owner rent still to pay','ownOwe',1],['📈 PROFIT / LOSS','profit',2],['💰 Cash (money in − money out)','cash'],['Deposits received (refundable)','depIn'],['Rent paid from deposit','depUse'],['⏳ Tenants still owe (today)','pend',1],['🏢 Owner – total still owed today (all dates)','ownAll',1]];
   const csv=[['Line',...rows.map(r=>r.b.name),'TOTAL']].concat(lines.map(([l,k])=>[l.replace(/^[^A-Za-z]+/,''),...rows.map(r=>r[k]),tot(k)]));
   const xs=rows.length>1;
   return`<div class="card"><h2>📊 Full accounts report – ${esc(P[2])}</h2><div class="acts">${[['month','This month'],['last','Last month'],['year','This year'],['all','Everything']].map(([k,l])=>`<button class="btn mini ${k===rpPer?'':'ghost'}" data-rpper="${k}">${l}</button>`).join('')}</div>
