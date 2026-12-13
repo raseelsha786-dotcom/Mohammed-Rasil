@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>try{document.documentElement.dataset.pal=localStorage.getItem("mrcPal")||"sunset"}catch(_){}</script>
+<head><script>try{document.documentElement.dataset.pal=(function(v){return v==="sunset"||v==="royal"||!v?"forest":v})(localStorage.getItem("mrcPal"))}catch(_){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MRC Properties</title>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-512.png"><meta name="apple-mobile-web-app-title" content="MRC Properties"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#5b21b6">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-512.png"><meta name="apple-mobile-web-app-title" content="MRC Properties"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#14532d">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -311,9 +311,9 @@ body::before{background:var(--g1)!important}
 #splash .wl4{margin-top:12px;font:600 11px "DM Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.8);animation:blink 1.6s ease-in-out infinite}
 
 /* ===== v69 colour palettes (user can pick) ===== */
-:root,:root[data-pal=sunset]{--g1:#5b21b6;--g2:#c026d3;--g3:#f97316}
+:root,:root[data-pal=forest],:root[data-pal=sunset],:root[data-pal=royal]{--g1:#14532d;--g2:#15803d;--g3:#ca8a04}
+:root[data-pal=steel]{--g1:#1e293b;--g2:#475569;--g3:#f97316}
 :root[data-pal=emerald]{--g1:#065f46;--g2:#059669;--g3:#84cc16}
-:root[data-pal=royal]{--g1:#312e81;--g2:#6d28d9;--g3:#ec4899}
 :root[data-pal=maroon]{--g1:#7f1d1d;--g2:#be123c;--g3:#f59e0b}
 :root[data-pal=ocean]{--g1:#1e3a8a;--g2:#0369a1;--g3:#0d9488}
 :root[data-pal=coral]{--g1:#0f766e;--g2:#06b6d4;--g3:#fb7185}
@@ -347,7 +347,7 @@ body{background:var(--bg) radial-gradient(60% 40% at 100% 0%,color-mix(in srgb,v
 <script>(function(){var d=document.getElementById('splash'),seen=false;try{seen=sessionStorage.getItem('mrcSplash')==='1';sessionStorage.setItem('mrcSplash','1')}catch(_){}function out(){d.classList.add('out');setTimeout(function(){d.remove()},650)}function wl(){d.classList.add('w')}if(seen){setTimeout(out,250)}else{setTimeout(wl,2200);d.addEventListener('click',function(e){if(e.target.closest('#wgo'))out();else if(d.classList.contains('w'))out();else wl()})}})();</script>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v69 · 13 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v70 · 13 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
@@ -1580,6 +1580,6 @@ async function startSession(u){
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>{let r0=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(r0){r0=false;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{})})</script>
 <script>(function(){function run(el){var to=+el.dataset.count||0,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=null,d=900;el.dataset.done=1;function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=pre+v.toLocaleString('en-US')+suf;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}new MutationObserver(function(){document.querySelectorAll('[data-count]:not([data-done])').forEach(run)}).observe(document.documentElement,{childList:true,subtree:true})})();</script>
 <div id="palbox"><div class="pb"><h3>🎨 App colour</h3><div class="pg"></div><div style="margin-top:12px;text-align:right"><button type="button" class="btn ghost" id="palx">Close</button></div></div></div>
-<script>(function(){var P=[["sunset","Sunset","#5b21b6","#c026d3","#f97316"],["royal","Royal","#312e81","#6d28d9","#ec4899"],["emerald","Emerald","#065f46","#059669","#84cc16"],["maroon","Maroon","#7f1d1d","#be123c","#f59e0b"],["coral","Coral","#0f766e","#06b6d4","#fb7185"],["ocean","Ocean","#1e3a8a","#0369a1","#0d9488"]],box=document.getElementById('palbox'),g=box.querySelector('.pg');function cur(){return document.documentElement.dataset.pal||'sunset'}function draw(){g.innerHTML=P.map(function(p){return'<button type="button" class="pc'+(cur()===p[0]?' on':'')+'" data-p="'+p[0]+'" style="background:linear-gradient(135deg,'+p[2]+','+p[3]+','+p[4]+')">'+p[1]+'</button>'}).join('')}document.getElementById('palbtn').addEventListener('click',function(){draw();box.classList.add('on')});box.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b){document.documentElement.dataset.pal=b.dataset.p;try{localStorage.setItem('mrcPal',b.dataset.p)}catch(_){}draw();var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--g1').trim();return}if(e.target===box||e.target.id==='palx')box.classList.remove('on')})})();</script>
+<script>(function(){var P=[["forest","Forest","#14532d","#15803d","#ca8a04"],["steel","Steel","#1e293b","#475569","#f97316"],["emerald","Emerald","#065f46","#059669","#84cc16"],["maroon","Maroon","#7f1d1d","#be123c","#f59e0b"],["coral","Coral","#0f766e","#06b6d4","#fb7185"],["ocean","Ocean","#1e3a8a","#0369a1","#0d9488"]],box=document.getElementById('palbox'),g=box.querySelector('.pg');function cur(){return document.documentElement.dataset.pal||'forest'}function draw(){g.innerHTML=P.map(function(p){return'<button type="button" class="pc'+(cur()===p[0]?' on':'')+'" data-p="'+p[0]+'" style="background:linear-gradient(135deg,'+p[2]+','+p[3]+','+p[4]+')">'+p[1]+'</button>'}).join('')}document.getElementById('palbtn').addEventListener('click',function(){draw();box.classList.add('on')});box.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b){document.documentElement.dataset.pal=b.dataset.p;try{localStorage.setItem('mrcPal',b.dataset.p)}catch(_){}draw();var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--g1').trim();return}if(e.target===box||e.target.id==='palx')box.classList.remove('on')})})();</script>
 </body>
 </html>
