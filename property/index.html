@@ -178,6 +178,15 @@ body:has(#ov.on) #add{display:none}#add{position:fixed;right:16px;bottom:calc(76
 .ugal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.ugal a{flex:0 0 auto;scroll-snap-align:start}.ugal img{height:170px;width:auto;border-radius:10px;display:block}
 .hubh{border-left:6px solid var(--hc);padding:4px 0 4px 12px;margin-bottom:12px}.hubh h2{font-size:21px;margin:8px 0 4px}
 @media(min-width:760px){.hgrid{grid-template-columns:repeat(3,1fr)}}
+.mgh{margin:14px 0 2px;font:700 13px/1.2 "Red Hat Display",sans-serif;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.band{background:linear-gradient(135deg,#0d0d0f 0%,#1c1a14 60%,#3a2e0e 100%)!important;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.card{border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05)}
+.htile,.hopt{border-radius:20px;border-top-width:0;box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.08);overflow:hidden}
+.htile::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--hc,var(--acc)),color-mix(in srgb,var(--hc,var(--acc)) 40%,#c9a227))}
+.htile .bimg{border-radius:14px}
+.morel button{border-radius:14px;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.btn{border-radius:12px}
+#tabs button[aria-selected=true] i{transform:translateY(-2px);transition:transform .15s}
 </style>
 <style id="shc"></style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -187,7 +196,7 @@ body:has(#ov.on) #add{display:none}#add{position:fixed;right:16px;bottom:calc(76
 <body>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v63 · 13 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v64 · 13 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
@@ -231,6 +240,7 @@ const SCH={
  assets:{t:'Item & warranty',f:[['unit','Unit','unit'],['item','Item (e.g. Gas stove)'],['brand','Brand / model'],['qty','Quantity','num'],['price','Price each (AED, incl. VAT)','num'],['bought','Bought on','date'],['shop','Shop'],['rno','Receipt / invoice no'],['warrUntil','Warranty until','date'],['status','Status','sel',['In unit','Under repair','Replaced','Removed']],['photo','Warranty card / receipt photo','photo'],['notes','Notes','area']]},
  bills:{t:'Bill / expense',f:[['date','Date / bill month','date'],['bld','Building','bld'],['unit','Unit (blank = whole building)','unit'],['cat','Category','sel',CATS],['desc','Description / work done'],['acc','Account / bill no'],['amount','Amount (AED)','num'],['paidBy','Paid by','sel',['Owner','Tenant']],['acct','Paid from (account)','acct'],['status','Status','sel',BST],['_','Paid to (for payment voucher)','h'],['payee','Paid to – name / company'],['payeeMob','Paid to – mobile (WhatsApp)'],['method','Payment method','sel',METH],['ref','Cheque / transfer ref'],['vno','Their invoice / bill no'],['photo','Photo of their invoice / receipt','photo'],['recover','Recover from tenant (AED)','num'],['notes','Notes','area']]}
 };
+const MGRP=[['📅 Every day',['important','reminders','maint','payments']],['💰 Money',['bills','cheques','cash','stmt','report']],['🏢 Records',['buildings','units','tenants','agreements','overview','assets']],['🧰 Tools',['vacloss','datacheck','trash']]];
 const TABS=[['home','Home'],['important','Important today'],['maint','Maintenance'],['rooms','Rooms'],['overview','Overview'],['accounts','💼 Accounts'],['docs','Vouchers'],['units','Units'],['tenants','Tenants'],['agreements','Agreements'],['payments','Rent'],['bills','Bills & expenses'],['assets','Items & warranty'],['reminders','🔔 Reminders & alarms'],['datacheck','🩺 Data check'],['report','📊 Full accounts report'],['stmt','📒 Income & expense statement'],['cash','💸 Cheques in / out'],['vacloss','📉 Rent out urgently'],['cheques','🏦 Cheques'],['buildings','Buildings'],['trash','🗑 Recycle bin']];
 const S={buildings:[],units:[],tenants:[],agreements:[],payments:[],bills:[],invoices:[],settings:[],cheques:[],tickets:[],assets:[],accounts:[],moves:[],trash:[]};
 const IMGC={};
@@ -1215,7 +1225,7 @@ function render(){
   $('#q').hidden=['overview','home','important'].includes(tab);$('#chips').style.display=tab==='home'&&bsel==='all'?'none':'';$('#add').style.display=tab==='home'&&bsel==='all'?'none':'';$('#month').hidden=!['overview','rooms','payments','bills','docs','accounts'].includes(tab);
   $('#add').textContent='+ '+(['overview','home','important'].includes(tab)?'Rent payment':tab==='rooms'||tab==='maint'?'Complaint / maintenance':tab==='docs'?'Invoice':tab==='accounts'?'Bill / expense':SCH[tab]?SCH[tab].t:'Rent payment');
   $('#main').innerHTML=tab==='home'?homeView():tab==='important'?todayView():tab==='maint'?maintView():tab==='overview'?overview():tab==='rooms'?roomsView():tab==='accounts'?accountsView():tab==='trash'?trashView():tab==='reminders'?remView():tab==='datacheck'?chkView():tab==='stmt'?stmtView():tab==='cash'?cashView():tab==='vacloss'?vacView():tab==='report'?reportView():LIST[tab]();
-  const HC={units:['Furnishing','Utilities'],tenants:['ID','Pays by','Emirates ID'],agreements:['No','Due day'],payments:['Invoice'],bills:['Paid by']}[tab];
+  const HC=[];
   if(!beeped)setTimeout(remAlert,900);
   if(HC)$('#main').querySelectorAll('table').forEach(tb=>{const hs=[...tb.querySelectorAll('thead th')],ix=hs.map((h,i)=>HC.includes(h.textContent.trim())?i:-1).filter(i=>i>=0).reverse();if(!ix.length)return;tb.querySelectorAll('tr').forEach(tr=>{if(tr.children.length!==hs.length)return;ix.forEach(i=>tr.children[i]&&tr.children[i].remove())})});
 }
@@ -1296,7 +1306,7 @@ document.addEventListener('click',e=>{
   else if(el=g('[data-hub]')){bsel=el.dataset.hub;tab='home';accB=null;render();scrollTo(0,0)}
   else if(el=g('[data-hubtab]')){const k=el.dataset.hubtab;if(k==='pending'){tab='important'}else tab=k;accB=null;render();scrollTo(0,0)}
   else if(el=g('[data-gotab]')){tab=el.dataset.gotab;accB=null;if($('#ov').classList.contains('on'))close();render();scrollTo(0,0)}
-  else if(g('[data-more]')){$('#modal').innerHTML=`<h2>More</h2><div class="morel">${TABS.filter(([k])=>!['home','rooms','accounts','docs'].includes(k)).map(([k,n])=>`<button data-gotab="${k}" class="${tab===k?'on':''}" style="--tc:${TCOL[k]||'#888'}">${n}</button>`).join('')}</div><div class="acts"><span class="sp"></span><button type="button" class="btn ghost" id="cancel">Close</button></div>`;$('#ov').classList.add('on');$('#ov').classList.remove('doc')}
+  else if(g('[data-more]')){$('#modal').innerHTML=`<h2>More</h2>${MGRP.map(([h,ks])=>`<h4 class="mgh">${h}</h4><div class="morel">${ks.map(k=>TABS.find(t=>t[0]===k)).filter(Boolean).map(([k,n])=>`<button data-gotab="${k}" class="${tab===k?'on':''}" style="--tc:${TCOL[k]||'#888'}">${n}</button>`).join('')}</div>`).join('')}<div class="acts"><span class="sp"></span><button type="button" class="btn ghost" id="cancel">Close</button></div>`;$('#ov').classList.add('on');$('#ov').classList.remove('doc')}
 
   else if(g('#edt')){openEditor()}
   else if(g('#edok')){applyEditor()}
