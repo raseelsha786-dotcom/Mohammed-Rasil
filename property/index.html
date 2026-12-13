@@ -469,6 +469,13 @@ body{background:var(--bg) radial-gradient(60% 40% at 100% 0%,color-mix(in srgb,v
 
 #lock .ivgo{margin-top:12px;padding:13px 26px;border:1px solid rgba(249,115,22,.7);border-radius:999px;background:linear-gradient(135deg,#f97316,#c2410c);color:#fff;font:400 20px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.1em;box-shadow:0 0 22px rgba(249,115,22,.45);cursor:pointer}
 #lock .lft{color:#fdba74;text-decoration:none;font-weight:600;font-size:14px;margin-top:18px}#lock .lft+.lfg{margin-top:10px}
+
+/* v78 equal tiles */
+.hgrid .htile:not([data-hub]){min-height:168px;justify-content:flex-start}
+.hgrid .htile:not([data-hub]) .hi{font-size:30px;width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:color-mix(in srgb,var(--hc) 14%,transparent);margin-bottom:8px}
+.hgrid .htile[data-wide]{grid-column:1/-1;min-height:auto;flex-direction:row;align-items:center;gap:12px}
+.hgrid .htile[data-wide] .hi{margin:0}
+.hgrid .htile[data-wide] .hl{margin-left:auto}
 </style>
 <style id="shc"></style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -485,7 +492,7 @@ body{background:var(--bg) radial-gradient(60% 40% at 100% 0%,color-mix(in srgb,v
 <script>(function(){var d=document.getElementById('splash'),seen=false;try{seen=sessionStorage.getItem('mrcSplash')==='1';sessionStorage.setItem('mrcSplash','1')}catch(_){}function out0(){d.classList.add('out');setTimeout(function(){d.remove()},650)}function out(){if(window.mrcLock){window.mrcLock(function(){});setTimeout(out0,150)}else out0()}function fin(){d.classList.add('f')}if(seen){var u=0;try{u=+sessionStorage.getItem('mrcUnl')||0}catch(_){}if(u&&Date.now()-u<5*60*1000)setTimeout(out0,250);else setTimeout(out,250)}else{setTimeout(fin,7300);d.addEventListener('click',function(e){if(e.target.closest('#wgo'))out();else if(d.classList.contains('f'))out();else fin()})}})();</script>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v77 · 14 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v78 · 14 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
@@ -1183,12 +1190,13 @@ function homeView(){
   const hero=`<div class="hero"><div class="hero-t"><span class="hero-g">Property overview</span><span class="hero-d">${dl}</span></div><div class="hero-row"><div class="ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="rb"/><circle cx="22" cy="22" r="18" class="rf" style="--p:${pc}"/></svg><b data-count="${pc}" data-suf="%">0%</b><span>Occupied</span></div><div class="hero-k"><span>Received this month</span><b data-count="${Math.round(A0.col)}" data-pre="AED ">AED 0</b></div><div class="hero-k"><span>Pending rent</span><b class="${A0.bal?'bad':''}" data-count="${Math.round(A0.bal)}" data-pre="AED ">AED 0</b></div></div></div>`;
   return`${hero}<div class="hgrid">${bs.map(b=>{const x=stats(b.id),tk=S.tickets.filter(k=>k.status!=='Done'&&by('units',k.unit)?.bld===b.id).length;
       return tile(`data-hub="${b.id}"`,bcol(b.id),'🏢',esc(b.name),[`${x.occ}/${x.n} rooms let${x.vac?' · '+x.vac+' empty':''}`,x.bal?`<em class="bad">Pending AED ${fmt(x.bal)}</em>`:'<em class="okt">No rent pending</em>',...(tk?[`🛠 ${tk} open`]:[])],bimg(b.id))}).join('')}
-    ${(()=>{const A=stats('all');return tile('data-gotab="accounts"','#4f46e5','💼','Accounts',[`Received this month AED ${fmt(A.col)}`,`Expenses this month AED ${fmt(A.util+A.ex)}`,A.bal?`<em class="bad">Pending AED ${fmt(A.bal)}</em>`:'<em class="okt">No rent pending</em>'],tileImg('accounts'))})()}
-    ${tile('data-gotab="maint"','#f59e0b','🛠','Maintenance',[openT?`<em class="bad">${openT} open jobs</em>`:'<em class="okt">Nothing open</em>','Complaints & repairs'],tileImg('maintenance'))}
+    ${(()=>{const A=stats('all');return tile('data-gotab="accounts"','#4f46e5','💼','Accounts',[`Received this month AED ${fmt(A.col)}`,`Expenses this month AED ${fmt(A.util+A.ex)}`,A.bal?`<em class="bad">Pending AED ${fmt(A.bal)}</em>`:'<em class="okt">No rent pending</em>'])})()}
+    ${tile('data-gotab="maint"','#f59e0b','🛠','Maintenance',[openT?`<em class="bad">${openT} open jobs</em>`:'<em class="okt">Nothing open</em>','Complaints & repairs'])}
     ${(()=>{const R=vacRows(),n0=R.filter(r=>!r.k),m0=n0.reduce((s,r)=>s+r.m,0);return tile('data-gotab="vacloss"','#b91c1c','📉','Rent out urgently',[n0.length?`<em class="bad">${n0.length} empty · −AED ${fmt(m0*12/365)}/day</em>`:'<em class="okt">No empty rooms</em>',(R.length-n0.length)+' leaving soon'])})()}
     ${(()=>{const L=S.cheques.filter(k=>(k.status||'Pending')==='Pending'&&k.chqDate&&k.chqDate>=uaeToday().slice(0,8)+'01'&&(()=>{const a=by('agreements',k.agr);return!a||inB(abld(a))})()).sort((x,y)=>x.chqDate.localeCompare(y.chqDate));const nx=L[0];return tile('data-gotab="cash"','#7c3aed','🏦','Cheques in / out',[nx?`<em class="${nx.chqDate<uaeToday()?'bad':''}">${nx.chqDate<uaeToday()?'Overdue ':'Next '}${fd(nx.chqDate)} · AED ${fmt(nx.amount)}</em>`:'No dated cheques',L.length?L.length+' to deposit · AED '+fmt(L.reduce((s,k)=>s+(+k.amount||0),0)):''])})()}
     ${(()=>{const td=uaeToday(),E=remEvents(7),late=E.filter(e=>e.d<td&&e.k!=='job').length,now=E.filter(e=>e.d===td).length,nc=chkList().filter(x=>x.sev===0).length;return tile('data-gotab="reminders"','#ea580c','🔔','Reminders',[late?`<em class="bad">${late} late</em>`:'<em class="okt">Nothing late</em>',now+' today · '+(E.length-late-now)+' this week',nc?`<em class="bad">🩺 ${nc} data to fix</em>`:''])})()}
-    ${tile('data-gotab="important"','#dc2626','⭐','Important today',[pendAll?`<em class="bad">Pending AED ${fmt(pendAll)}</em>`:'<em class="okt">Nothing pending</em>','Collect today · coming · cheques'],tileImg('important'))}
+    ${tile('data-gotab="important"','#dc2626','⭐','Important today',[pendAll?`<em class="bad">Pending AED ${fmt(pendAll)}</em>`:'<em class="okt">Nothing pending</em>','Collect today · coming · cheques'])}
+    ${tile('data-gotab="trash" data-wide="1"','#64748b','🗑','Recycle bin',[S.trash.length?`${S.trash.length} deleted items · tap to restore`:'Empty'])}
   </div>`}
 function corrCard(bid){const b=by('buildings',bid)||{},L=S.bills.filter(x=>x.bld===bid&&isCorr(x)).sort((p,q)=>(q.date||'').localeCompare(p.date||'')),mo=uaeToday().slice(0,7),cur=L.filter(x=>(x.date||'').startsWith(mo)),un=L.filter(x=>x.status!=='Paid'),unT=un.reduce((s,x)=>s+(+x.amount||0),0);
   const st=cur.length?(cur.every(x=>x.status==='Paid')?tag('This month paid','ok'):tag('This month unpaid · AED '+fmt(cur.filter(x=>x.status!=='Paid').reduce((s,x)=>s+(+x.amount||0),0)),'bad')):tag('This month not added yet','warn');
