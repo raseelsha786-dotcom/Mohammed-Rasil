@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>try{document.documentElement.dataset.pal=(function(v){return v==="sunset"||v==="royal"||!v?"forest":v})(localStorage.getItem("mrcPal"))}catch(_){}</script>
+<head><script>try{document.documentElement.dataset.pal=(function(v){return v==="sunset"||v==="royal"||!v?"champagne":v})(localStorage.getItem("mrcPal"))}catch(_){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MRC Properties</title>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-512.png"><meta name="apple-mobile-web-app-title" content="MRC Properties"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#14532d">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-512.png"><meta name="apple-mobile-web-app-title" content="MRC Properties"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#08112a">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Playfair+Display:ital,wght@1,600&family=Poppins:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm, exact landlord's ledger for four Ajman buildings — fast on a phone.
    IDEA: a rent book: one deep-blue cover band, white ledger pages, magenta for money owed.
@@ -311,7 +311,7 @@ body::before{background:var(--g1)!important}
 #splash .wl4{margin-top:12px;font:600 11px "DM Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.8);animation:blink 1.6s ease-in-out infinite}
 
 /* ===== v69 colour palettes (user can pick) ===== */
-:root,:root[data-pal=forest],:root[data-pal=sunset],:root[data-pal=royal]{--g1:#14532d;--g2:#15803d;--g3:#ca8a04}
+:root[data-pal=forest]{--g1:#14532d;--g2:#15803d;--g3:#ca8a04}
 :root[data-pal=steel]{--g1:#1e293b;--g2:#475569;--g3:#f97316}
 :root[data-pal=emerald]{--g1:#065f46;--g2:#059669;--g3:#84cc16}
 :root[data-pal=maroon]{--g1:#7f1d1d;--g2:#be123c;--g3:#f59e0b}
@@ -334,6 +334,45 @@ body{background:var(--bg) radial-gradient(60% 40% at 100% 0%,color-mix(in srgb,v
 #palbox .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 #palbox button.pc{height:78px;border-radius:16px;border:2px solid transparent;color:#fff;font:700 13px Poppins,sans-serif;display:flex;align-items:flex-end;padding:10px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.12)}
 #palbox button.pc.on{border-color:var(--ink);transform:scale(1.03)}
+
+/* ===== v71 Champagne Gold (navy + gold) – default ===== */
+:root,:root[data-pal=champagne],:root[data-pal=sunset],:root[data-pal=royal]{--g1:#0a1430;--g2:#13265a;--g3:#1c3a7a;--gd:#d8b45a;--gd2:#f3dfa2}
+:root{--gd:#d8b45a;--gd2:#f3dfa2}
+[data-pal=champagne] .band,[data-pal=sunset] .band,[data-pal=royal] .band,:root:not([data-pal]) .band{background:radial-gradient(120% 160% at 85% 0%,#1d3570 0%,#0f1d44 45%,#08112a 100%)!important;border-bottom:1px solid rgba(216,180,90,.35)!important}
+.band{position:relative;overflow:hidden}
+[data-pal=champagne] .band::after{content:"";position:absolute;right:-10px;top:12px;width:150px;height:14px;background:linear-gradient(var(--gd),var(--gd)) 0 0/100% 3px no-repeat,linear-gradient(var(--gd),var(--gd)) 40px 9px/100% 3px no-repeat;opacity:.9;pointer-events:none}
+[data-pal=champagne] .brand h1{font:700 20px/1.2 Syncopate,sans-serif!important;letter-spacing:.04em;background:linear-gradient(100deg,#b8913c,var(--gd2) 45%,#fff6d6 52%,var(--gd) 60%,#a9812e)!important;background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:shine 6s ease-in-out infinite!important}
+[data-pal=champagne] .tabs{background:linear-gradient(180deg,#0f1d44,#08112a)!important;border-top:1px solid rgba(216,180,90,.35)!important}
+[data-pal=champagne] .tabs button{color:#9fb0d6!important}
+[data-pal=champagne] .tabs button[aria-selected=true]{color:var(--gd2)!important;background:rgba(216,180,90,.16)!important}
+[data-pal=champagne] .hero{background:radial-gradient(120% 140% at 100% 0%,#1d3570 0%,#0f1d44 50%,#08112a 100%)!important;border:1px solid rgba(216,180,90,.35)!important;box-shadow:0 14px 32px rgba(8,17,42,.35)!important}
+[data-pal=champagne] .hero::before{content:"";position:absolute;right:0;top:14px;width:120px;height:12px;background:linear-gradient(var(--gd),var(--gd)) 0 0/100% 3px no-repeat,linear-gradient(var(--gd),var(--gd)) 30px 8px/100% 3px no-repeat;opacity:.7}
+[data-pal=champagne] .hero-g{font:700 15px/1.3 Syncopate,sans-serif!important;letter-spacing:.06em;color:var(--gd2)!important}
+[data-pal=champagne] .hero .ring .rf{stroke:var(--gd)!important}[data-pal=champagne] .hero .ring .rb{stroke:rgba(216,180,90,.2)!important}
+[data-pal=champagne] .hero-k{background:rgba(255,255,255,.05)!important;border:1px solid rgba(216,180,90,.25)!important}
+[data-pal=champagne] .hero-k b{color:var(--gd2)!important}[data-pal=champagne] .hero-k b.bad{color:#ffb4bf!important}
+[data-pal=champagne] .htile::before{background:linear-gradient(90deg,var(--gd),#a9812e)!important}
+[data-pal=champagne] .btn:not(.ghost){background:linear-gradient(135deg,#0f1d44,#1c3a7a)!important;color:var(--gd2)!important;border:1px solid rgba(216,180,90,.5)!important}
+[data-pal=champagne] body{background:#f3f0e8 radial-gradient(60% 40% at 100% 0%,rgba(216,180,90,.12),transparent 70%) fixed!important}
+[data-pal=champagne] body::before{background:#08112a!important}
+/* splash champagne */
+[data-pal=champagne] #splash{background:#08112a!important}
+[data-pal=champagne] #splash .sov{background:radial-gradient(90% 60% at 50% 38%,rgba(29,53,112,.78) 0%,rgba(10,20,48,.92) 60%,rgba(6,12,30,.97) 100%)!important}
+#splash .stripe{position:absolute;z-index:2;height:16px;width:46%;background:linear-gradient(var(--gd),var(--gd)) 0 0/100% 4px no-repeat,linear-gradient(var(--gd),var(--gd)) 18% 11px/82% 4px no-repeat;opacity:0;animation:stp .8s cubic-bezier(.2,.7,.2,1) .2s forwards}
+#splash .stripe.a{top:7%;right:0;transform-origin:right}#splash .stripe.b{bottom:9%;left:0;transform-origin:left;animation-delay:.35s}
+@keyframes stp{from{opacity:0;transform:scaleX(0)}to{opacity:.95;transform:scaleX(1)}}
+[data-pal=champagne] #splash .ring{stroke:var(--gd)!important}
+[data-pal=champagne] #splash .ring2{stroke:rgba(216,180,90,.45)!important;fill:rgba(216,180,90,.06)!important}
+[data-pal=champagne] #splash .mono{fill:var(--gd2)!important;font:700 26px Syncopate,sans-serif!important}
+[data-pal=champagne] #splash .tap{color:var(--gd2)}
+#splash .wl2b{display:block;font:italic 600 18px "Playfair Display",serif;color:#e9edf7;margin-top:6px;-webkit-text-fill-color:#e9edf7}
+[data-pal=champagne] #splash .wcard{background:rgba(10,20,48,.55)!important;border:1px solid rgba(216,180,90,.45)!important}
+[data-pal=champagne] #splash .wl2{font:700 25px/1.25 Syncopate,sans-serif!important;background:linear-gradient(100deg,#b8913c,var(--gd2) 45%,#fff6d6 52%,var(--gd) 60%,#a9812e)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+[data-pal=champagne] #splash .wl1,[data-pal=champagne] #splash .wl3{color:#c9d3ea!important}
+[data-pal=champagne] #splash .wchip{border-color:rgba(216,180,90,.55);background:rgba(216,180,90,.1);color:var(--gd2)}
+[data-pal=champagne] #splash .wgo{background:linear-gradient(135deg,var(--gd2),var(--gd) 55%,#a9812e)!important;color:#0a1430!important}
+[data-pal=champagne] #splash .wgo b{background:#0a1430!important;color:var(--gd2)!important}
+[data-pal=champagne] #splash .wl4{color:var(--gd2)}
 </style>
 <style id="shc"></style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -341,13 +380,13 @@ body{background:var(--bg) radial-gradient(60% 40% at 100% 0%,color-mix(in srgb,v
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const th=c.closest('table').tHead;c.dataset.l=th&&th.rows[0]?(th.rows[0].cells[i]?.textContent||''):''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="sbg"><i style="background-image:url(files/buildings/b-nak2.jpg)"></i><i style="background-image:url(files/buildings/b-raw2.jpg)"></i><i style="background-image:url(files/buildings/b-ham1.jpg)"></i><i style="background-image:url(files/buildings/b-rum2.jpg)"></i></div><div class="sov"></div>
+<div id="splash" aria-hidden="true"><div class="sbg"><i style="background-image:url(files/buildings/b-nak2.jpg)"></i><i style="background-image:url(files/buildings/b-raw2.jpg)"></i><i style="background-image:url(files/buildings/b-ham1.jpg)"></i><i style="background-image:url(files/buildings/b-rum2.jpg)"></i></div><div class="sov"></div><i class="stripe a"></i><i class="stripe b"></i>
 <div class="sp"><svg viewBox="0 0 120 120"><circle class="ring" cx="60" cy="60" r="54"/><circle class="ring2" cx="60" cy="60" r="46"/><text class="mono" x="60" y="71" text-anchor="middle">MRC</text></svg><div class="tap">Tap to start</div></div>
-<div class="wel"><div class="wcard"><div class="wl1">Welcome to</div><div class="wl2">MRC Group of Companies</div><div class="wl3">📍 Ajman · United Arab Emirates</div><div class="wchip">🏢 Real Estate</div><button type="button" id="wgo" class="wgo"><span>Open MRC Property Accounts</span><b>→</b></button><div class="wl4">Tap to start</div></div></div></div>
+<div class="wel"><div class="wcard"><div class="wl1">Welcome to</div><div class="wl2">MRC GROUP<span class="wl2b">of Companies</span></div><div class="wl3">📍 Ajman · United Arab Emirates</div><div class="wchip">🏢 Real Estate</div><button type="button" id="wgo" class="wgo"><span>Open MRC Property Accounts</span><b>→</b></button><div class="wl4">Tap to start</div></div></div></div>
 <script>(function(){var d=document.getElementById('splash'),seen=false;try{seen=sessionStorage.getItem('mrcSplash')==='1';sessionStorage.setItem('mrcSplash','1')}catch(_){}function out(){d.classList.add('out');setTimeout(function(){d.remove()},650)}function wl(){d.classList.add('w')}if(seen){setTimeout(out,250)}else{setTimeout(wl,2200);d.addEventListener('click',function(e){if(e.target.closest('#wgo'))out();else if(d.classList.contains('w'))out();else wl()})}})();</script>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v70 · 13 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v71 · 13 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
@@ -1580,6 +1619,6 @@ async function startSession(u){
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>{let r0=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(r0){r0=false;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{})})</script>
 <script>(function(){function run(el){var to=+el.dataset.count||0,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=null,d=900;el.dataset.done=1;function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=pre+v.toLocaleString('en-US')+suf;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}new MutationObserver(function(){document.querySelectorAll('[data-count]:not([data-done])').forEach(run)}).observe(document.documentElement,{childList:true,subtree:true})})();</script>
 <div id="palbox"><div class="pb"><h3>🎨 App colour</h3><div class="pg"></div><div style="margin-top:12px;text-align:right"><button type="button" class="btn ghost" id="palx">Close</button></div></div></div>
-<script>(function(){var P=[["forest","Forest","#14532d","#15803d","#ca8a04"],["steel","Steel","#1e293b","#475569","#f97316"],["emerald","Emerald","#065f46","#059669","#84cc16"],["maroon","Maroon","#7f1d1d","#be123c","#f59e0b"],["coral","Coral","#0f766e","#06b6d4","#fb7185"],["ocean","Ocean","#1e3a8a","#0369a1","#0d9488"]],box=document.getElementById('palbox'),g=box.querySelector('.pg');function cur(){return document.documentElement.dataset.pal||'forest'}function draw(){g.innerHTML=P.map(function(p){return'<button type="button" class="pc'+(cur()===p[0]?' on':'')+'" data-p="'+p[0]+'" style="background:linear-gradient(135deg,'+p[2]+','+p[3]+','+p[4]+')">'+p[1]+'</button>'}).join('')}document.getElementById('palbtn').addEventListener('click',function(){draw();box.classList.add('on')});box.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b){document.documentElement.dataset.pal=b.dataset.p;try{localStorage.setItem('mrcPal',b.dataset.p)}catch(_){}draw();var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--g1').trim();return}if(e.target===box||e.target.id==='palx')box.classList.remove('on')})})();</script>
+<script>(function(){var P=[["champagne","Champagne Gold","#08112a","#1c3a7a","#d8b45a"],["forest","Forest","#14532d","#15803d","#ca8a04"],["steel","Steel","#1e293b","#475569","#f97316"],["emerald","Emerald","#065f46","#059669","#84cc16"],["maroon","Maroon","#7f1d1d","#be123c","#f59e0b"],["coral","Coral","#0f766e","#06b6d4","#fb7185"],["ocean","Ocean","#1e3a8a","#0369a1","#0d9488"]],box=document.getElementById('palbox'),g=box.querySelector('.pg');function cur(){return document.documentElement.dataset.pal||'champagne'}function draw(){g.innerHTML=P.map(function(p){return'<button type="button" class="pc'+(cur()===p[0]?' on':'')+'" data-p="'+p[0]+'" style="background:linear-gradient(135deg,'+p[2]+','+p[3]+','+p[4]+')">'+p[1]+'</button>'}).join('')}document.getElementById('palbtn').addEventListener('click',function(){draw();box.classList.add('on')});box.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b){document.documentElement.dataset.pal=b.dataset.p;try{localStorage.setItem('mrcPal',b.dataset.p)}catch(_){}draw();var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--g1').trim();return}if(e.target===box||e.target.id==='palx')box.classList.remove('on')})})();</script>
 </body>
 </html>
