@@ -264,7 +264,7 @@ body{letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
 
 /* ===== v68 theme: Ocean Blue & Teal (light) ===== */
 :root{--bg:light-dark(#eef3f9,#0b1626);--panel:light-dark(#ffffff,#13233a);--ink:light-dark(#0f1b2d,#e8f0fa);--mute:light-dark(#5b6b80,#9fb2c8);--line:light-dark(#dbe4ef,#22364f);--acc:#0e7490;--gold:#0ea5e9;--soft:light-dark(#f6f9fc,#0f1d31);--band:#123a7a;--g1:#1e3a8a;--g2:#0369a1;--g3:#0d9488}
-body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg) radial-gradient(60% 40% at 100% 0%,light-dark(rgba(14,165,233,.10),rgba(14,165,233,.08)),transparent 70%),radial-gradient(50% 35% at 0% 100%,light-dark(rgba(13,148,136,.10),rgba(13,148,136,.08)),transparent 70%) fixed}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg) radial-gradient(60% 40% at 100% 0%,light-dark(rgba(14,165,233,.10),rgba(14,165,233,.08)),transparent 70%),radial-gradient(50% 35% at 0% 100%,light-dark(rgba(13,148,136,.10),rgba(13,148,136,.08)),transparent 70%)}
 h1,h2,h3,.htile b{font-family:Poppins,sans-serif;letter-spacing:-.01em}
 .band{background:linear-gradient(120deg,var(--g1) 0%,var(--g2) 55%,var(--g3) 100%)!important;border-bottom:0!important;box-shadow:0 6px 22px rgba(3,105,161,.25)!important}
 body::before{background:var(--g1)!important}
@@ -318,7 +318,7 @@ body::before{background:var(--g1)!important}
 :root[data-pal=ocean]{--g1:#1e3a8a;--g2:#0369a1;--g3:#0d9488}
 :root[data-pal=coral]{--g1:#0f766e;--g2:#06b6d4;--g3:#fb7185}
 :root{--acc:var(--g2)}
-body{background:var(--bg) radial-gradient(60% 40% at 100% 0%,color-mix(in srgb,var(--g2) 12%,transparent),transparent 70%),radial-gradient(50% 35% at 0% 100%,color-mix(in srgb,var(--g3) 12%,transparent),transparent 70%) fixed!important}
+body{background:var(--bg) radial-gradient(60% 40% at 100% 0%,color-mix(in srgb,var(--g2) 12%,transparent),transparent 70%),radial-gradient(50% 35% at 0% 100%,color-mix(in srgb,var(--g3) 12%,transparent),transparent 70%)!important}
 .band{box-shadow:0 6px 22px color-mix(in srgb,var(--g2) 30%,transparent)!important}
 .tabs button[aria-selected=true]{color:var(--g2)!important;background:color-mix(in srgb,var(--g2) 14%,transparent)!important}
 .hero{box-shadow:0 14px 32px color-mix(in srgb,var(--g2) 32%,transparent)!important}
@@ -353,7 +353,7 @@ body{background:var(--bg) radial-gradient(60% 40% at 100% 0%,color-mix(in srgb,v
 [data-pal=champagne] .hero-k b{color:var(--gd2)!important}[data-pal=champagne] .hero-k b.bad{color:#ffb4bf!important}
 [data-pal=champagne] .htile::before{background:linear-gradient(90deg,var(--gd),#a9812e)!important}
 [data-pal=champagne] .btn:not(.ghost){background:linear-gradient(135deg,#0f1d44,#1c3a7a)!important;color:var(--gd2)!important;border:1px solid rgba(216,180,90,.5)!important}
-[data-pal=champagne] body{background:#f3f0e8 radial-gradient(60% 40% at 100% 0%,rgba(216,180,90,.12),transparent 70%) fixed!important}
+[data-pal=champagne] body{background:#f3f0e8 radial-gradient(60% 40% at 100% 0%,rgba(216,180,90,.12),transparent 70%)!important}
 [data-pal=champagne] body::before{background:#08112a!important}
 /* splash champagne */
 [data-pal=champagne] #splash{background:#08112a!important}
@@ -480,6 +480,15 @@ body{background:var(--bg) radial-gradient(60% 40% at 100% 0%,color-mix(in srgb,v
 .tabs{position:fixed!important;left:0;right:0;bottom:0;z-index:60;transform:none;will-change:auto}
 @media(min-width:900px){.tabs{left:50%!important;right:auto!important;transform:translateX(-50%)!important}}
 html,body{transform:none!important}
+
+/* v81 iOS smooth scroll: no fixed backgrounds, no endless animations behind content, own layer for tab bar */
+html,body,[data-pal] body{background-attachment:scroll!important}
+.htile .bimg{animation:none!important;will-change:auto!important;transform:none!important}
+.hero::after{animation:none!important;display:none}
+.brand h1,[data-pal] .brand h1{animation:none!important}
+.htile{isolation:auto}
+.tabs{-webkit-transform:translate3d(0,0,0)!important;transform:translate3d(0,0,0)!important;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+@media(min-width:900px){.tabs{transform:translate3d(-50%,0,0)!important}}
 </style>
 <style id="shc"></style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -496,7 +505,7 @@ html,body{transform:none!important}
 <script>(function(){var d=document.getElementById('splash'),seen=false;try{seen=sessionStorage.getItem('mrcSplash')==='1';sessionStorage.setItem('mrcSplash','1')}catch(_){}function out0(){d.classList.add('out');setTimeout(function(){d.remove()},650)}function out(){if(window.mrcLock){window.mrcLock(function(){});setTimeout(out0,150)}else out0()}function fin(){d.classList.add('f')}if(seen){var u=0;try{u=+sessionStorage.getItem('mrcUnl')||0}catch(_){}if(u&&Date.now()-u<5*60*1000)setTimeout(out0,250);else setTimeout(out,250)}else{setTimeout(fin,7300);d.addEventListener('click',function(e){if(e.target.closest('#wgo'))out();else if(d.classList.contains('f'))out();else fin()})}})();</script>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v80 · 14 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v81 · 14 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
