@@ -490,10 +490,9 @@ html,body,[data-pal] body{background-attachment:scroll!important}
 .tabs{-webkit-transform:translate3d(0,0,0)!important;transform:translate3d(0,0,0)!important;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 @media(min-width:900px){.tabs{transform:translate3d(-50%,0,0)!important}}
 body.kbd #tabs{display:none!important}
-#bgb{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#0f1d44}
-#bgb i{position:absolute;inset:-2%;background:center 30%/cover no-repeat;opacity:0;transition:opacity 1.4s ease}
-#bgb i.on{opacity:1}
-#bgb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,light-dark(rgba(243,240,232,.30),rgba(8,12,24,.40)) 0%,light-dark(rgba(243,240,232,.66),rgba(8,12,24,.70)) 38%,light-dark(rgba(243,240,232,.82),rgba(8,12,24,.84)) 100%)}
+#bgb{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:url(files/sky-light.svg) center bottom/auto 70vh no-repeat,radial-gradient(90% 55% at 80% 8%,rgba(216,180,90,.22),transparent 70%),linear-gradient(180deg,#f7f3ea 0%,#efe7d6 60%,#e9dfca 100%)}
+@media(min-aspect-ratio:1/1){#bgb{background-size:100% auto,auto,auto}}
+@media(prefers-color-scheme:dark){#bgb{background-image:url(files/sky-dark.svg),radial-gradient(90% 55% at 80% 8%,rgba(216,180,90,.14),transparent 70%),linear-gradient(180deg,#0b1430 0%,#08112a 60%,#060c1f 100%)}}
 body.lockon #bgb,body.nobg #bgb{display:none}
 </style>
 <style id="shc"></style>
@@ -512,7 +511,7 @@ body.lockon #bgb,body.nobg #bgb{display:none}
 <div id="bgb" aria-hidden="true"></div>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v84 · 14 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v85 · 14 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
@@ -1542,7 +1541,7 @@ function docsView(){
   return h;
 }
 function render(){
-  IS=invState();preloadImgs();try{window.__bgq=bsel==='all'?Object.values(BIMG):[BIMG[bsel]].filter(Boolean);window.__setBg&&window.__setBg(window.__bgq)}catch(_){}
+  IS=invState();preloadImgs();
   const bs=[...S.buildings].sort((a,b)=>(a.code||'').localeCompare(b.code||''));
   $('#chips').innerHTML=[['all','All buildings'],...bs.map(b=>[b.id,b.name||b.code])].map(([id,n])=>`<button data-bsel="${id}" aria-pressed="${bsel===id}" style="--bc:${id==='all'?'#ffffff':bcol(id)}">${id==='all'?'':bdot(id)}${esc(n)}</button>`).join('');
   const MAIN=[['home','🏠','Home'],['rooms','🚪','Rooms'],['accounts','💼','Accounts'],['docs','🧾','Papers']],isMore=!MAIN.some(m=>m[0]===tab);
@@ -1785,9 +1784,5 @@ function fix(){if(!vv||innerWidth>=900||document.body.classList.contains('kbd'))
 function kb(){var a=document.activeElement,on=a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(checkbox|radio|button|submit|file|range|color|month|date)$/.test(a.type||'');document.body.classList.toggle('kbd',!!on)}
 document.addEventListener('focusin',function(){kb();fix()});document.addEventListener('focusout',function(){setTimeout(function(){kb();window.scrollTo(window.scrollX,window.scrollY);fix();setTimeout(fix,350)},120)});
 if(vv){vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix)}addEventListener('resize',fix);addEventListener('scroll',fix,{passive:true});addEventListener('orientationchange',function(){setTimeout(fix,350)});addEventListener('pageshow',fix);document.addEventListener('visibilitychange',function(){setTimeout(fix,200)});window.__tabfix=fix;fix();setTimeout(fix,500)})();</script>
-<script>(function(){var L=document.getElementById('bgb'),cur='',tm=0,k=0;
-window.__setBg=function(list){if(!L||!list||!list.length)return;var key=list.join(',');if(key===cur)return;cur=key;clearInterval(tm);
-L.innerHTML=list.map(function(u){return '<i style="background-image:url('+u+')"></i>'}).join('');var e=L.children;k=0;e[0].className='on';
-if(e.length>1)tm=setInterval(function(){if(document.hidden)return;e[k].className='';k=(k+1)%e.length;e[k].className='on'},8000)};if(window.__bgq)window.__setBg(window.__bgq)})();</script>
 </body>
 </html>
