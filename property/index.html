@@ -489,6 +489,7 @@ html,body,[data-pal] body{background-attachment:scroll!important}
 .htile{isolation:auto}
 .tabs{-webkit-transform:translate3d(0,0,0)!important;transform:translate3d(0,0,0)!important;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 @media(min-width:900px){.tabs{transform:translate3d(-50%,0,0)!important}}
+body.kbd #tabs{display:none!important}
 </style>
 <style id="shc"></style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -505,7 +506,7 @@ html,body,[data-pal] body{background-attachment:scroll!important}
 <script>(function(){var d=document.getElementById('splash'),seen=false;try{seen=sessionStorage.getItem('mrcSplash')==='1';sessionStorage.setItem('mrcSplash','1')}catch(_){}function out0(){d.classList.add('out');setTimeout(function(){d.remove()},650)}function out(){if(window.mrcLock){window.mrcLock(function(){});setTimeout(out0,150)}else out0()}function fin(){d.classList.add('f')}if(seen){var u=0;try{u=+sessionStorage.getItem('mrcUnl')||0}catch(_){}if(u&&Date.now()-u<5*60*1000)setTimeout(out0,250);else setTimeout(out,250)}else{setTimeout(fin,7300);d.addEventListener('click',function(e){if(e.target.closest('#wgo'))out();else if(d.classList.contains('f'))out();else fin()})}})();</script>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v82 · 14 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v83 · 14 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
@@ -1773,5 +1774,10 @@ document.getElementById('lkFT').addEventListener('click',function(){faceGo()});d
 window.mrcLock=function(cb){onok=cb;pin='';dots();if(stored()){mode='enter';msg('ENTER PIN','MRC Properties is locked')}else{mode='new';msg('CREATE A PIN','Set a 4-digit PIN to protect your accounts')}L.classList.add('on');fbtn();if(mode==='new')setTimeout(function(){if(mode==='new'&&!pin&&stored()){mode='enter';msg('ENTER PIN','MRC Properties is locked');fbtn()}},1500);if(mode==='enter'&&fidOK&&fidId())faceGo()};
 var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>5*60*1000&&!document.getElementById('splash')&&!L.classList.contains('on')){window.mrcLock(null)}});
 })();</script>
+<script>(function(){var t=document.getElementById('tabs'),vv=window.visualViewport;if(!t)return;
+function fix(){if(!vv||innerWidth>=900||document.body.classList.contains('kbd')){t.style.top='';t.style.bottom='';return}var h=t.offsetHeight;if(!h)return;var y=Math.round(vv.offsetTop+vv.height-h);t.style.top=y+'px';t.style.bottom='auto'}
+function kb(){var a=document.activeElement,on=a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(checkbox|radio|button|submit|file|range|color|month|date)$/.test(a.type||'');document.body.classList.toggle('kbd',!!on)}
+document.addEventListener('focusin',function(){kb();fix()});document.addEventListener('focusout',function(){setTimeout(function(){kb();window.scrollTo(window.scrollX,window.scrollY);fix();setTimeout(fix,350)},120)});
+if(vv){vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix)}addEventListener('resize',fix);addEventListener('scroll',fix,{passive:true});addEventListener('orientationchange',function(){setTimeout(fix,350)});addEventListener('pageshow',fix);document.addEventListener('visibilitychange',function(){setTimeout(fix,200)});window.__tabfix=fix;fix();setTimeout(fix,500)})();</script>
 </body>
 </html>
