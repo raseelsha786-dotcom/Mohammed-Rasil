@@ -515,7 +515,7 @@ body.lockon #bgb,body.nobg #bgb{display:none}
 <div id="bgb" aria-hidden="true"></div>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v92 · 25 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button> · <button id="pushbtn" type="button" class="hlink">🔔 Alerts</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v93 · 26 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button> · <button id="pushbtn" type="button" class="hlink">🔔 Alerts</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
@@ -542,8 +542,8 @@ const PER=['Monthly','Yearly','Weekly','Daily'],FX={Daily:30,Weekly:52/12,Monthl
 const TYPES=['Room','Studio','Flat 1BHK','Flat 2BHK','Flat 3BHK','Bed space','Shop','Mezzanine','Ground floor','Rooftop','Office','Other'];
 const FURN=['Furnished','Semi-furnished','Unfurnished'],UTIL=['Included in rent','Tenant pays','Owner pays'];
 const METH=['Cash','Cheque','Bank transfer','Card','Online','Deposit adjusted'],CHQ=['Received','Deposited','Cleared','Bounced'];
-const CATS=['Electricity & water (Etihad WE)','Corridor electricity (Etihad WE)','Sewerage','WiFi / internet','Building rent (lease)','Appliances / furniture','Maintenance','Cleaning','Plumbing','Electrical','AC','Painting','Pest control','Watchman','Municipality','Other'];
-const UC=CATS.slice(0,3),BST=['Unpaid','Paid','Partly paid'],YN=['No','Yes'];
+const CATS=['Electricity & water (Etihad WE)','Corridor electricity (Etihad WE)','Sewerage','WiFi / internet','Building rent (lease)','Appliances / furniture','Maintenance','Cleaning','Plumbing','Electrical','AC','Painting','Pest control','Watchman','Municipality','Fine / penalty','Other'];
+const UC=CATS.slice(0,3),isUC=c=>UC.includes(c)||/electric\w* ?(&|and) ?water|etihad|sewer|wi-?fi|internet/i.test(c||''),BST=['Unpaid','Paid','Partly paid'],YN=['No','Yes'];
 const SCH={
  buildings:{t:'Building',f:[['code','Short code (e.g. HAM1)'],['name','Building name'],['area','Area / address'],['bname','Official building name (Tasdeeq)'],['district','District'],['sector','Sector'],['plot','Plot no'],['corridorEw','Corridor electricity – Etihad WE account no'],['corrNotice','Show corridor & waste notice for this building','sel',['','Yes','No']],['parcel','Parcel no'],['makani','Makani no'],['map','Google Maps link'],['owner','Owner / landlord'],['leaseFrom','Lease from','date'],['leaseTo','Lease to','date'],['leaseEvery','Building rent paid','sel',['Monthly','Every 2 months','Every 3 months','Every 6 months','Yearly']],['leaseAmt','Amount each time (AED)','num'],['ownerFirst','First owner cheque date (for schedule)','date'],['ownerFrom','Owner account – count from date (default 1 Nov 2026)','date'],['leaseCost','Annual lease cost (AED) – auto','num'],['_','Main accounts','h'],['elecAc','Etihad WE main a/c'],['sewAc','Sewerage a/c'],['contact','Watchman / contact'],['notes','Notes','area']]},
  units:{t:'Unit',f:[['bld','Building','bld'],['forRent','For rent?','sel',['Yes','No']],['no','Flat / unit no'],['floor','Floor'],['space','Area (sq m)','num'],['premise','Etihad premise ID'],['type','Unit type','sel',TYPES],['furn','Furnishing','sel',FURN],['rent','Standard rent (AED)','num'],['contract','Contract type','sel',['Monthly','Yearly']],['period','Rent paid','sel',PER],['_','Utilities','h'],['wifi','WiFi','sel',UTIL],['elec','Electricity & water','sel',UTIL],['elecAc','Etihad WE a/c no'],['sew','Sewerage','sel',UTIL],['sewAc','Sewerage a/c no'],['notes','Notes','area']]},
@@ -559,8 +559,8 @@ const SCH={
  assets:{t:'Item & warranty',f:[['unit','Unit','unit'],['item','Item (e.g. Gas stove)'],['brand','Brand / model'],['qty','Quantity','num'],['price','Price each (AED, incl. VAT)','num'],['bought','Bought on','date'],['shop','Shop'],['rno','Receipt / invoice no'],['warrUntil','Warranty until','date'],['status','Status','sel',['In unit','Under repair','Replaced','Removed']],['photo','Warranty card / receipt photo','photo'],['notes','Notes','area']]},
  bills:{t:'Bill / expense',f:[['date','Date / bill month','date'],['bld','Building','bld'],['unit','Unit (blank = whole building)','unit'],['cat','Category','sel',CATS],['desc','Description / work done'],['acc','Account / bill no'],['amount','Amount (AED)','num'],['paidBy','Paid by','sel',['Owner','Tenant']],['acct','Paid from (account)','acct'],['status','Status','sel',BST],['_','Paid to (for payment voucher)','h'],['payee','Paid to – name / company'],['payeeMob','Paid to – mobile (WhatsApp)'],['method','Payment method','sel',METH],['ref','Cheque / transfer ref'],['vno','Their invoice / bill no'],['photo','Photo of their invoice / receipt','photo'],['recover','Recover from tenant (AED)','num'],['notes','Notes','area']]}
 };
-const MGRP=[['📅 Every day',['important','reminders','maint','payments']],['💰 Money',['bills','cheques','cash','stmt','report']],['🏢 Records',['buildings','units','tenants','agreements','overview','assets']],['🧰 Tools',['vacloss','datacheck','trash']]];
-const TABS=[['home','Home'],['important','Important today'],['maint','Maintenance'],['rooms','Rooms'],['overview','Overview'],['accounts','💼 Accounts'],['docs','Vouchers'],['units','Units'],['tenants','Tenants'],['agreements','Agreements'],['payments','Rent'],['bills','Bills & expenses'],['assets','Items & warranty'],['reminders','🔔 Reminders & alarms'],['datacheck','🩺 Data check'],['report','📊 Full accounts report'],['stmt','📒 Income & expense statement'],['cash','💸 Cheques in / out'],['vacloss','📉 Rent out urgently'],['cheques','🏦 Cheques'],['buildings','Buildings'],['trash','🗑 Recycle bin']];
+const MGRP=[['📅 Every day',['important','reminders','maint','payments']],['💰 Money',['bills','cheques','cash','stmt','report']],['🏢 Records',['docs','buildings','units','tenants','agreements','overview','assets']],['🧰 Tools',['auto','vacloss','datacheck','trash']]];
+const TABS=[['home','Home'],['important','Important today'],['maint','Maintenance'],['rooms','Properties'],['overview','Overview'],['accounts','💼 Accounts'],['docs','Vouchers'],['units','Units'],['tenants','Tenants'],['agreements','Agreements'],['payments','Rent'],['bills','Bills & expenses'],['assets','Items & warranty'],['reminders','🔔 Reminders & alarms'],['datacheck','🩺 Data check'],['report','📊 Full accounts report'],['stmt','📒 Income & expense statement'],['cash','💸 Cheques in / out'],['vacloss','📉 Rent out urgently'],['cheques','🏦 Cheques'],['buildings','Buildings'],['trash','🗑 Recycle bin'],['auto','🤖 Automation']];
 const S={buildings:[],units:[],tenants:[],agreements:[],payments:[],bills:[],invoices:[],settings:[],cheques:[],tickets:[],assets:[],accounts:[],moves:[],trash:[]};
 const IMGC={};
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -609,13 +609,14 @@ const co=()=>{const c={...CO_DEF,...(by('settings','company')||{})};return c.ban
 const addM=(d,n)=>{const y=d.getFullYear(),m=d.getMonth()+n,dim=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(d.getDate(),dim))};
 function sched(a){
   const st=a.start||a.billFrom;if(!st||!a.rent||a.period==='Daily')return[];
-  const s=D(st),e=a.end?D(a.end):addM(todayDate(),2),out=[];
+  const lim=[a.end,a.vacateDate].filter(Boolean).sort()[0];
+  const s=D(st),e=lim?D(lim):addM(todayDate(),2),out=[];
   const n=Math.max(1,+a.cheques||1),step=a.period==='Weekly'?null:a.period==='Yearly'?12/n:1;
   const rent=a.period==='Yearly'?Math.round((+a.rent/n)*100)/100:+a.rent,sewa=a.period==='Monthly'?(+a.sewaFee||0):0,wifi=a.period==='Monthly'?(+a.wifiFee||0):0,disc=a.period==='Monthly'?(+a.discount||0):0,amt=rent+sewa+wifi-disc;
   const dd=Math.min(28,Math.max(1,Math.round(+a.dueDay||0)));
   const at=k=>{if(!step)return new Date(s.getTime()+7*k*864e5);if(!+a.dueDay)return addM(s,Math.round(step*k));const b=new Date(s.getFullYear(),s.getMonth()+Math.round(step*k),dd);return k===0&&b<s?new Date(s):b};
   for(let k=0;k<400;k++){
-    const d=at(k);if(d>e)break;const nx=at(k+1);
+    const d=at(k);if(d>e)break;if(k>0&&a.vacateDate&&iso(d)>=a.vacateDate)break;const nx=at(k+1);
     out.push({k,due:iso(d),from:iso(d),to:iso(new Date(Math.min(nx-864e5,e))),amt,rent,sewa,wifi,disc});
   }
   return out;
@@ -648,11 +649,25 @@ const bankMsg=c=>c.bank?`\n\n🏦 *Bank transfer details*\n${c.bank}${c.payNote?
 const invLines=i=>{const L=[['Rent',+i.rent||0],['SEWA / Sewerage',+i.sewa||0],['Wi-Fi',+i.wifi||0],['Electricity & water',+i.ew||0],['Discount',-(+i.disc||0)]].filter(r=>r[1]);return L.length?L:[[i.kind||'Charges',+i.amount||0]]};
 const chargesTb=list=>list.length?{t:'tb',h:['Charges','Amount'],w:[132,50],r:list.flatMap(i=>invLines(i).map(([l,v])=>[(list.length>1?i.ino+' · ':'')+l,AED(v)]))}:null;
 const depLeft=a=>{const pd=S.payments.filter(p=>p.agr===a.id&&p.pkind==='Security deposit').reduce((s,p)=>s+(+p.paid||0),0),dep=pd||(a.depositHeld==='Yes'?+a.deposit||0:0),used=S.payments.filter(p=>p.agr===a.id&&p.method==='Deposit adjusted').reduce((s,p)=>s+(+p.paid||0),0);return Math.max(0,dep-used)};
-const abal=a=>ainv(a).reduce((s,i)=>s+(+i.amount||0),0)-S.payments.filter(p=>p.agr===a.id&&(p.pkind||'Rent')==='Rent').reduce((s,p)=>s+(+p.paid||0),0);
+const abal=a=>ainv(a).reduce((s,i)=>s+(+i.amount||0),0)-S.payments.filter(p=>p.agr===a.id&&((p.pkind||'Rent')==='Rent'||(p.inv&&p.pkind!=='Security deposit'))).reduce((s,p)=>s+(+p.paid||0),0);
 const aopen=a=>ainv(a).filter(i=>IS[i.id]&&IS[i.id].bal>0&&IS[i.id].od>=0).sort((x,y)=>(x.dueDate||'').localeCompare(y.dueDate||''));
 const afee=a=>Math.max(0,ainv(a).reduce((s,i)=>s+(IS[i.id]?.fee||0),0)-ainv(a).filter(i=>i.kind==='Late fee').reduce((s,i)=>s+(+i.amount||0),0));
 const invStTag=s=>tag(s,{Paid:'ok',Due:'mute','Part paid':'warn',Overdue:'bad',Warning:'bad'}[s]||'mute');
 let ready=false;
+function autoView(){const ms=by('settings','mailsync')||{},ids=(ms.ids||[]).length,last=ms.last||'';
+  const row=(n,st,c,d)=>`<tr><td><b>${n}</b></td><td>${tag(st,c)}</td><td class="sub">${d}</td></tr>`;
+  const autoInv=S.invoices.filter(i=>i.auto==='Mail').length,autoPay=S.payments.filter(p=>/^pay-mail-/.test(p.id||'')).length,autoBill=S.bills.filter(b=>/auto from email/i.test(b.desc||'')).length;
+  return`<div class="card"><h2>🤖 Automation</h2><p class="sub">What runs by itself, and what it has done. Nothing here sends messages to tenants or pays anything.</p>
+  <table class="kvt"><tbody>
+  ${row('Daily mail check (Gmail)','Every day 10:07 AM','ok','Etihad WE bills, Ajman Sewerage notices, bank “money received” mails → app. Runs on the server even when this app is closed.')}
+  ${row('Last mail check',last?fd(last.slice(0,10))+' '+last.slice(11,16):'Not run yet',last?'ok':'warn',ids?ids+' mails processed so far (each mail is used only once)':'First run: 26 Dec 2026, 10:07 AM')}
+  ${row('Records added by mail check',autoInv+autoPay+autoBill+'',autoInv+autoPay+autoBill?'ok':'mute',autoInv+' tenant utility invoices · '+autoPay+' rent payments · '+autoBill+' owner bills')}
+  ${row('Phone alerts (🔔 Alerts)',localStorage.getItem('mrcPush')==='1'?'On for this phone':'Off on this phone',localStorage.getItem('mrcPush')==='1'?'ok':'warn','Tap 🔔 Alerts at the top (Home Screen app) to turn on')}
+  ${row('Bank accounts','Email-based only','warn','No direct bank connection is available – payments are read from bank alert mails (Wio, ENBD, EI, Mashreq…). Bank balances are not shown because they cannot be verified.')}
+  ${row('Etihad WE / Ajman Sewerage portals','Email-based only','warn','No portal API – bills are read from their emails.')}
+  ${row('Auto rent invoices','On','ok','Created '+(+co().notice||2)+' days before each due date, never twice for the same period, stop after the vacate date.')}
+  ${row('Database backup','Done 26 Dec 2026','ok','Full copy of all '+(S.units.length+S.agreements.length+S.invoices.length+S.payments.length)+'+ records kept on the server before changes.')}
+  </tbody></table></div>`}
 function autoInvoice(){
   if(!canWrite||!ready)return;const lead=+co().notice||2;let n=0;
   S.agreements.forEach(a=>{if(a.closed==='Yes')return;
@@ -1033,8 +1048,8 @@ function stats(bid){
   const col=S.payments.filter(p=>B(pbld(p))&&inM(p.date)&&p.pkind!=='Security deposit'&&p.method!=='Deposit adjusted').reduce((s,p)=>s+(+p.paid||0),0);
   const bal=S.invoices.filter(i=>{const a=by('agreements',i.agr);return a&&B(abld(a))&&IS[i.id]&&IS[i.id].od>=0}).reduce((s,i)=>s+IS[i.id].bal,0);
   const bl=S.bills.filter(b=>B(b.bld)&&inM(b.date)&&b.paidBy!=='Tenant');
-  const util=bl.filter(b=>UC.includes(b.cat)).reduce((s,b)=>s+(+b.amount||0),0);
-  const ex=bl.filter(b=>!UC.includes(b.cat)).reduce((s,b)=>s+(+b.amount||0),0);
+  const util=bl.filter(b=>isUC(b.cat)).reduce((s,b)=>s+(+b.amount||0),0);
+  const ex=bl.filter(b=>!isUC(b.cat)).reduce((s,b)=>s+(+b.amount||0),0);
   return{n:us.length,occ,vac:us.length-occ,exp,col,bal,util,ex,net:col-util-ex};
 }
 const corrOn=bid=>{const b=by('buildings',bid)||{};return(b.corrNotice||(bid==='b-nak2'?'Yes':'No'))==='Yes'};
@@ -1567,11 +1582,11 @@ function render(){
   IS=invState();preloadImgs();
   const bs=[...S.buildings].sort((a,b)=>(a.code||'').localeCompare(b.code||''));
   $('#chips').innerHTML=[['all','All buildings'],...bs.map(b=>[b.id,b.name||b.code])].map(([id,n])=>`<button data-bsel="${id}" aria-pressed="${bsel===id}" style="--bc:${id==='all'?'#ffffff':bcol(id)}">${id==='all'?'':bdot(id)}${esc(n)}</button>`).join('');
-  const MAIN=[['home','🏠','Home'],['rooms','🚪','Rooms'],['accounts','💼','Accounts'],['docs','🧾','Papers']],isMore=!MAIN.some(m=>m[0]===tab);
+  const MAIN=[['home','🏠','Home'],['rooms','🏢','Properties'],['accounts','💼','Accounts'],['reminders','✅','Tasks']],isMore=!MAIN.some(m=>m[0]===tab);
   $('#tabs').innerHTML=MAIN.map(([k,i,n])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}"><i>${i}</i><span>${n}</span></button>`).join('')+`<button role="tab" data-more="1" aria-selected="${isMore}"><i>☰</i><span>${isMore?esc((TABS.find(x=>x[0]===tab)||[,'More'])[1]):'More'}</span></button>`;
   $('#q').hidden=['overview','home','important'].includes(tab);$('#chips').style.display=tab==='home'&&bsel==='all'?'none':'';$('#add').style.display=tab==='home'&&bsel==='all'?'none':'';$('#month').hidden=!['overview','rooms','payments','bills','docs','accounts'].includes(tab);
   $('#add').textContent='+ '+(['overview','home','important'].includes(tab)?'Rent payment':tab==='rooms'||tab==='maint'?'Complaint / maintenance':tab==='docs'?'Invoice':tab==='accounts'?'Bill / expense':SCH[tab]?SCH[tab].t:'Rent payment');
-  $('#main').innerHTML=tab==='home'?homeView():tab==='important'?todayView():tab==='maint'?maintView():tab==='overview'?overview():tab==='rooms'?roomsView():tab==='accounts'?accountsView():tab==='trash'?trashView():tab==='reminders'?remView():tab==='datacheck'?chkView():tab==='stmt'?stmtView():tab==='cash'?cashView():tab==='vacloss'?vacView():tab==='report'?reportView():LIST[tab]();
+  $('#main').innerHTML=tab==='home'?homeView():tab==='important'?todayView():tab==='maint'?maintView():tab==='overview'?overview():tab==='rooms'?roomsView():tab==='accounts'?accountsView():tab==='trash'?trashView():tab==='reminders'?remView():tab==='auto'?autoView():tab==='datacheck'?chkView():tab==='stmt'?stmtView():tab==='cash'?cashView():tab==='vacloss'?vacView():tab==='report'?reportView():LIST[tab]();
   const HC=[];
   if(!beeped)setTimeout(remAlert,900);
   if(HC)$('#main').querySelectorAll('table').forEach(tb=>{const hs=[...tb.querySelectorAll('thead th')],ix=hs.map((h,i)=>HC.includes(h.textContent.trim())?i:-1).filter(i=>i>=0).reverse();if(!ix.length)return;tb.querySelectorAll('tr').forEach(tr=>{if(tr.children.length!==hs.length)return;ix.forEach(i=>tr.children[i]&&tr.children[i].remove())})});
