@@ -515,7 +515,7 @@ body.lockon #bgb,body.nobg #bgb{display:none}
 <div id="bgb" aria-hidden="true"></div>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v91 · 25 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v92 · 25 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button> · <button id="pushbtn" type="button" class="hlink">🔔 Alerts</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
@@ -1758,7 +1758,7 @@ async function startSession(u){
 }
 (async()=>{
   if(!window.supabase){online=false;status();if(S.agreements.length){ready=true;autoInvoice()}toast('Offline — showing saved data');return}
-  db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});window.__mrcDb=db;
   let session=null;try{session=(await Promise.race([db.auth.getSession(),new Promise(r=>setTimeout(()=>r({data:{session:null}}),5000))])).data.session}catch(e){}
   if(!session&&!navigator.onLine&&S.agreements.length){online=false;status();$('#logout').hidden=false;ready=true;render();autoInvoice();toast('Offline — showing saved data');return}
   if(session)startSession(session.user);else{$('#login').classList.add('on');setTimeout(()=>$('#le').focus(),50)}
@@ -1808,5 +1808,21 @@ function fix(){if(!vv||innerWidth>=900||document.body.classList.contains('kbd'))
 function kb(){var a=document.activeElement,on=a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(checkbox|radio|button|submit|file|range|color|month|date)$/.test(a.type||'');document.body.classList.toggle('kbd',!!on)}
 document.addEventListener('focusin',function(){kb();fix()});document.addEventListener('focusout',function(){setTimeout(function(){kb();window.scrollTo(window.scrollX,window.scrollY);fix();setTimeout(fix,350)},120)});
 if(vv){vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix)}addEventListener('resize',fix);addEventListener('scroll',fix,{passive:true});addEventListener('orientationchange',function(){setTimeout(fix,350)});addEventListener('pageshow',fix);document.addEventListener('visibilitychange',function(){setTimeout(fix,200)});window.__tabfix=fix;fix();setTimeout(fix,500)})();</script>
+<script>(function(){var PUB='BGJexkoEUU8iC7GCVFU_NSGvxIFhcj9AS-AUZRFVFuKqdQ0U368txYASwFHAUPqf_7-h0g6fLKl7ErazItn2800',FN='https://mcmgkkvmuuuemtdijqam.supabase.co/functions/v1/mrc-push';
+function u8(b){var p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+function say(m){var t=document.getElementById('toast');if(t){t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},5000)}else alert(m)}
+async function on(){try{
+  var ios=/iP(hone|ad|od)/.test(navigator.userAgent),sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){say(ios&&!sa?'📲 First add the app to your Home Screen (Share ⬆ → Add to Home Screen), open it from there, then tap 🔔 Alerts.':'This browser cannot show notifications.');return}
+  var pr=await Notification.requestPermission();if(pr!=='granted'){say('🔕 Notifications blocked – allow them in iPhone Settings → Notifications → MRC Properties.');return}
+  var reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(PUB)});
+  var tok='';try{var s=await window.__mrcDb.auth.getSession();tok=s.data.session.access_token}catch(_){}
+  if(!tok){say('Sign in first, then tap 🔔 Alerts again.');return}
+  var r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'subscribe',sub:sub.toJSON(),test:true})}),j=await r.json();
+  if(j.ok){localStorage.setItem('mrcPush','1');say('🔔 Alerts are ON for this phone. A test notification is coming.');var b=document.getElementById('pushbtn');if(b)b.textContent='🔔 Alerts ON'}else say('Alerts error: '+(j.error||r.status));
+}catch(e){say('Alerts error: '+(e&&e.message||e))}}
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='pushbtn'){e.preventDefault();on()}});
+try{if(localStorage.getItem('mrcPush')==='1'&&Notification.permission==='granted'){var b=document.getElementById('pushbtn');if(b)b.textContent='🔔 Alerts ON'}}catch(_){}
+})();</script>
 </body>
 </html>
