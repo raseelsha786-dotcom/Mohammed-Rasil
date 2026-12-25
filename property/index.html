@@ -497,6 +497,7 @@ body.lockon #bgb,body.nobg #bgb{display:none}
 .skyl{position:absolute;left:0;right:0;bottom:0;height:42vh;z-index:2;pointer-events:none;background:url(files/sky-splash.svg) center bottom/auto 100% no-repeat}
 @media(min-aspect-ratio:1/1){.skyl{background-size:100% auto}}
 #lock .skyl{z-index:1;height:36vh}
+@media(max-width:600px){.kvt{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:12.5px}}
 </style>
 <style id="shc"></style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -514,7 +515,7 @@ body.lockon #bgb,body.nobg #bgb{display:none}
 <div id="bgb" aria-hidden="true"></div>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v88 · 15 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v89 · 25 Dec 2026</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
@@ -800,7 +801,7 @@ function mkDoc(kind,id){
       {t:'tot',l:'Total',v:AED(i.amount)},{t:'tot',l:'Paid',v:AED(st.got)},{t:'tot',l:'Balance due by '+fd(i.dueDate),v:AED(st.bal)},
       {t:'p',v:_note},{t:'p',v:feeText(c)},...bankBlk(c),{t:'sig',p:[['For '+c.name,c.signatory]]}],
       msg:`Dear ${x.t.name||'Tenant'},\n\n🧾 *${st.bal<=0.005&&st.got>0?'PAID INVOICE':st.got>0?'BALANCE PENDING INVOICE':i.kind==='Utility'?'ELECTRICITY & WATER BILL':'RENT INVOICE'} ${i.ino}*${i.photo?'\n📎 Etihad / FEWA bill copy attached in the PDF':''}\n🏠 ${x.unit}${x.b.name?' · '+x.b.name:''}${grand>0.005||st.bal>0.005?`\n💰 *TOTAL PAYABLE NOW: ${AED(prev||fine?grand:st.bal)}*`:''}${i.from?`\n📅 Period: ${fd(i.from)} – ${fd(i.to)}`:''}\n\n${[['Rent',i.rent],['SEWA',i.sewa],['WiFi',i.wifi],['Electricity & Water',i.ew],['Discount',-(+i.disc||0)]].filter(r=>+r[1]).map(r=>`• ${r[0]}: ${AED(r[1])}`).join('\n')}\n*Invoice total: ${AED(i.amount)}*${st.got>0?`\nPaid: ${AED(st.got)}\nBalance: *${AED(st.bal)}*`:''}${prev?`\n\n*Previous / other pending:*\n${prevL.map(r=>`• ${r[0]}: ${AED(r[1])}`).join('\n')}\nOther pending total: ${AED(prev)}`:''}${fine?`\nLate fine: ${AED(fine)}`:''}${prev||fine?`\n\n*TOTAL PAYABLE NOW: ${AED(grand)}*`:''}\n\n⏰ Due date: *${fd(i.dueDate)}*${(()=>{const d=days(i.dueDate);return d!=null&&d>=0&&d<=3&&st.bal>0?`\n⏳ *${d===0?'DUE TODAY':'Due in '+d+' day'+(d>1?'s':'')}*`:''})()}\nPlease pay on time to avoid late fines.\n\nThank you.\n\n${c.brand||c.name}${c.phone?'\n📞 '+c.phone:''}`}}
-  if(kind==='chqrec'||kind==='bounce'){const k=by('cheques',id);if(!k)return null;const a=by('agreements',k.agr),x=ctx(a);
+  if(kind==='chqrec'||kind==='bounce'){const k=by('cheques',id);if(!k||String(k.dir||'').startsWith('Out')||!k.agr)return null;const a=by('agreements',k.agr),x=ctx(a);
     if(kind==='chqrec'){const L=S.cheques.filter(q=>q.agr===k.agr&&!['Bounced','Replaced'].includes(q.status)).sort((p,q)=>(p.chqDate||'').localeCompare(q.chqDate||'')),tot=L.reduce((s,q)=>s+(+q.amount||0),0);
       return{title:'Cheque Received Receipt',no:'CR-'+(a?.no||'')+'-'+uaeToday().replace(/-/g,''),date:uaeToday(),x,file:(a?.no||'Cheques')+'_ChequesReceived',blocks:[
       {t:'kv',r:[...tRows(x,'Received from'),['Unit',x.unit+(x.b.name?' · '+x.b.name:'')],['Agreement',a?.no||'']]},
@@ -1017,7 +1018,7 @@ function stats(bid){
   const B=x=>bid==='all'||x===bid;
   const us=S.units.filter(u=>B(u.bld)&&RENT(u)),occ=us.filter(uagr).length;
   const exp=S.agreements.filter(a=>live(a)&&B(abld(a))).reduce((s,a)=>s+(+a.rent||0)*(FX[a.period]||1)+(a.period==='Monthly'?(+a.sewaFee||0)+(+a.wifiFee||0)-(+a.discount||0):0),0);
-  const col=S.payments.filter(p=>B(pbld(p))&&inM(p.date)).reduce((s,p)=>s+(+p.paid||0),0);
+  const col=S.payments.filter(p=>B(pbld(p))&&inM(p.date)&&p.pkind!=='Security deposit'&&p.method!=='Deposit adjusted').reduce((s,p)=>s+(+p.paid||0),0);
   const bal=S.invoices.filter(i=>{const a=by('agreements',i.agr);return a&&B(abld(a))&&IS[i.id]&&IS[i.id].od>=0}).reduce((s,i)=>s+IS[i.id].bal,0);
   const bl=S.bills.filter(b=>B(b.bld)&&inM(b.date)&&b.paidBy!=='Tenant');
   const util=bl.filter(b=>UC.includes(b.cat)).reduce((s,b)=>s+(+b.amount||0),0);
@@ -1266,7 +1267,7 @@ function todayView(){
     if(a.billFrom&&nd<a.billFrom&&!inv)return;
     coming.push({a,d,amt:aexp(a),dt:nd})});
   coming.sort((x,y)=>x.d-y.d);
-  const pays=S.payments.filter(p=>inB(pbld(p))),gotT=sum(pays.filter(p=>p.date===td),p=>+p.paid||0),gotM=sum(pays.filter(p=>(p.date||'').slice(0,7)===cm),p=>+p.paid||0);
+  const pays=S.payments.filter(p=>inB(pbld(p))&&p.method!=='Deposit adjusted'),gotT=sum(pays.filter(p=>p.date===td),p=>+p.paid||0),gotM=sum(pays.filter(p=>(p.date||'').slice(0,7)===cm),p=>+p.paid||0);
   const totP=sum(pend,r=>r.bal),comingAmt=sum(coming,r=>r.amt);
   const chq=upChq().filter(q=>q.d!=null&&q.d<=7);
   const vac=S.units.filter(u=>inB(u.bld)&&RENT(u)&&!uagr(u)).sort(sortU);
@@ -1347,7 +1348,7 @@ function kpiDetail(k){
       ul(R.map(r=>{const w=r.op.some(i=>IS[i.id].st==='Warning'),n=r.dl?days(r.dl):null;return li(`data-room="${r.u?.id||''}"`,esc(ulab(r.u))+' · '+esc(tname(r.a.tenant)),'Since '+fd(r.op[0].dueDate)+' · '+r.op.length+' invoice'+(r.op.length>1?'s':''),tag('AED '+fmt(r.bal),w?'bad':'warn'),w&&n!=null?esc(leftTxt(n)):'')}))+'</div>';
   }
   if(k==='net'){
-    const ps=S.payments.filter(p=>B(pbld(p))&&inM(p.date)).sort((x,y)=>(x.date||'').localeCompare(y.date||'')),bl=S.bills.filter(b=>B(b.bld)&&inM(b.date)&&b.paidBy!=='Tenant').sort((x,y)=>(x.date||'').localeCompare(y.date||''));
+    const ps=S.payments.filter(p=>B(pbld(p))&&inM(p.date)&&p.method!=='Deposit adjusted').sort((x,y)=>(x.date||'').localeCompare(y.date||'')),bl=S.bills.filter(b=>B(b.bld)&&inM(b.date)&&b.paidBy!=='Tenant').sort((x,y)=>(x.date||'').localeCompare(y.date||''));
     const pi=sum(ps,p=>+p.paid||0),bo=sum(bl,b=>+b.amount||0);
     return head('Net · '+esc(month)+' · AED '+fmt(pi-bo),'Money in − bills & expenses you paid.')+
       sec('⬇ Money in',ps.length,pi,'ok',ul(ps.map(p=>{const a=by('agreements',p.agr);return li(`data-open="payments" data-id="${p.id}"`,(a?esc(ulab(by('units',a.unit)))+' · '+esc(tname(a.tenant)):'—'),fd(p.date)+' · '+esc(p.method||'')+(p.pkind&&p.pkind!=='Rent'?' · '+esc(p.pkind):''),fmt(p.paid),'')})))+
@@ -1593,7 +1594,7 @@ let cur=null;
 const MAINF={invoices:['kind','agr','dueDate','rent','sewa','wifi','ew','disc','amount','notes','photo'],payments:['date','agr','inv','paid','method','pkind','notes'],tenants:['name','mobile','eid','eidExp','notes'],units:['bld','no','type','furn','rent','notes'],cheques:['dir','agr','bld','chq','bank','chqDate','amount','status','notes'],bills:['date','bld','unit','cat','desc','amount','payee','status','photo'],agreements:['no','tenant','unit','start','end','period','rent','sewaFee','wifiFee','discount','deposit','dueDay','closed']};
 function openForm(c,id,pre){
   const rec=id?by(c,id):null,r=rec?{...rec}:{...defaults(c),...(pre||{})};cur={c,id};
-  const DB={agreements:[['agreement','Agreement paper'],['handover','Move-in form'],['paid','Rent paid'],['due','Due notice'],['unpaid','Unpaid statement'],['fine','Fine notice'],['warning','Warning notice'],['vnotice','Notice to vacate'],['warranty','Items & warranty card'],...(c==='agreements'&&corrOn(abld(r))?[['corridor','Corridor & waste warning']]:[]),['vacate','Vacate & settlement']],payments:[['receipt','Receipt voucher']],invoices:[['invoice','Invoice']],tickets:[['emerg','Emergency maintenance notice']],cheques:[['chqrec','Cheque received receipt'],['bounce','Cheque return / bounced']],bills:[['pv','Payment voucher']]}[c];
+  const DB={agreements:[['agreement','Agreement paper'],['handover','Move-in form'],['paid','Rent paid'],['due','Due notice'],['unpaid','Unpaid statement'],['fine','Fine notice'],['warning','Warning notice'],['vnotice','Notice to vacate'],['warranty','Items & warranty card'],...(c==='agreements'&&corrOn(abld(r))?[['corridor','Corridor & waste warning']]:[]),['vacate','Vacate & settlement']],payments:[['receipt','Receipt voucher']],invoices:[['invoice','Invoice']],tickets:[['emerg','Emergency maintenance notice']],cheques:String(r.dir||'').startsWith('Out')?null:[['chqrec','Cheque received receipt'],['bounce','Cheque return / bounced']],bills:[['pv','Payment voucher']]}[c];
   $('#modal').innerHTML=`<h2>${rec?'Edit':'New'} ${SCH[c].t.toLowerCase()}</h2>${rec&&DB?(DB.length>2?`<details class="docd"><summary>📄 Papers to send (${DB.length})</summary><div class="docb">${DB.map(([k,l])=>`<button type="button" class="btn ghost" data-doc="${k}" data-id="${rec.id}">${l}</button>`).join('')}</div></details>`:`<div class="docb">${DB.map(([k,l])=>`<button type="button" class="btn ghost" data-doc="${k}" data-id="${rec.id}">${l}</button>`).join('')}</div>`):''}<form id="frm">${(()=>{const MF=MAINF[c];if(!MF)return`<div class="grid">${SCH[c].f.map(f=>field(f,r)).join('')}</div>`;const A=SCH[c].f.filter(f=>MF.includes(f[0])),B=SCH[c].f.filter(f=>!MF.includes(f[0]));return`<div class="grid">${A.map(f=>field(f,r)).join('')}</div><details class="more"><summary>➕ More details${c==='agreements'?' (dates, move-in, vacate, notes)':''}</summary><div class="grid">${B.map(f=>field(f,r)).join('')}</div></details>`})()}${c==='payments'?'<div id="payinfo" class="card" style="margin:10px 0;padding:10px 12px"></div>':''}
    <div class="acts">${rec?'<button type="button" class="btn del" id="del">Delete</button>':''}<span class="sp"></span><button type="button" class="btn ghost" id="cancel">Cancel</button><button class="btn" ${canWrite?'':'disabled'}>Save</button></div></form>${rec?history(c,rec):''}`;
   $('#ov').classList.remove('doc');$('#ov').classList.add('on');if(!matchMedia('(pointer:coarse)').matches)$('#modal').querySelector('input:not([readonly]),select')?.focus();if(c==='agreements')agTot();if(c==='payments')payInfo();
