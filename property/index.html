@@ -48,6 +48,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .kpi b{font:800 clamp(22px,3.2vw,32px)/1.1 Poppins,sans-serif;display:block;margin:4px 0;white-space:nowrap}
 .kpi em{font-style:normal;font-size:13px;color:var(--mute)}
 .kpi.money b{color:var(--acc)}
+.kpi.money[style*="--tc"] b{color:#ef4444!important}
 .kpi.tap{cursor:pointer;position:relative;transition:border-color .15s,box-shadow .15s}
 .kpi.tap:after{content:'Tap for list ›';display:block;margin-top:8px;font-size:12px;font-weight:700;color:var(--acc)}
 .kpi.tap.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
@@ -515,7 +516,7 @@ body.lockon #bgb,body.nobg #bgb{display:none}
 <div id="bgb" aria-hidden="true"></div>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v96 · 1 Jan 2027</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button> · <button id="pushbtn" type="button" class="hlink">🔔 Alerts</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v97 · 1 Jan 2027</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button> · <button id="pushbtn" type="button" class="hlink">🔔 Alerts</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
@@ -1822,7 +1823,7 @@ window.mrcLock=function(cb){onok=cb;pin='';dots();if(stored()){mode='enter';msg(
 var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>5*60*1000&&!document.getElementById('splash')&&!L.classList.contains('on')){window.mrcLock(null)}});
 })();</script>
 <script>(function(){var t=document.getElementById('tabs'),vv=window.visualViewport;if(!t)return;
-function fix(){if(!vv||innerWidth>=900||document.body.classList.contains('kbd')){t.style.top='';t.style.bottom='';return}var h=t.offsetHeight;if(!h)return;var y=Math.round(vv.offsetTop+vv.height-h);t.style.top=y+'px';t.style.bottom='auto'}
+function fix(){t.style.top='';t.style.bottom=''}
 function kb(){var a=document.activeElement,on=a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(checkbox|radio|button|submit|file|range|color|month|date)$/.test(a.type||'');document.body.classList.toggle('kbd',!!on)}
 document.addEventListener('focusin',function(){kb();fix()});document.addEventListener('focusout',function(){setTimeout(function(){kb();window.scrollTo(window.scrollX,window.scrollY);fix();setTimeout(fix,350)},120)});
 if(vv){vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix)}addEventListener('resize',fix);addEventListener('scroll',fix,{passive:true});addEventListener('orientationchange',function(){setTimeout(fix,350)});addEventListener('pageshow',fix);document.addEventListener('visibilitychange',function(){setTimeout(fix,200)});window.__tabfix=fix;fix();setTimeout(fix,500)})();</script>
