@@ -555,7 +555,7 @@ try{if(localStorage.getItem('mrc3d')==='0')document.documentElement.dataset.no3d
 <div id="bgb" aria-hidden="true"></div>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v111 · 2 Jan 2027</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="btn3d" type="button" class="hlink">🧊 3D</button> · <button id="pushbtn" type="button" class="hlink">🔔 Alerts</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v112 · 2 Jan 2027</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="btn3d" type="button" class="hlink">🧊 3D</button> · <button id="pushbtn" type="button" class="hlink">🔔 Alerts</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
@@ -1172,7 +1172,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#vacCopy'))return;co
 // ===== Staff daily work report: rent collected (from payments they entered), cash handed over, work done =====
 function drPays(name,date){return S.payments.filter(p=>p.date===date&&(p.by||'')===name).map(p=>{const a=by('agreements',p.agr);return{id:p.id,rno:p.rno||'',amt:+p.paid||0,m:p.method||'Cash',t:a?tname(a.tenant):'',u:a?ulab(by('units',a.unit)):'',k:p.pkind||'Rent'}})}
 function drText(r){const P=r.pays||[],tot=P.reduce((s,x)=>s+x.amt,0),bm={};P.forEach(x=>bm[x.m]=(bm[x.m]||0)+x.amt);
-  return`📝 *Daily work report – ${fd(r.date)}*\n👤 ${r.name||r.by}\n\n💵 *Rent collected: ${AED(tot)}*${P.length?'\n'+P.map(x=>`• ${x.u} – ${x.t}: ${AED(x.amt)} (${x.m}${x.k!=='Rent'?', '+x.k:''})`).join('\n'):'\n• Nothing collected'}${Object.keys(bm).length?'\n'+Object.entries(bm).map(([m,v])=>`${m}: ${AED(v)}`).join(' · '):''}\n\n💰 Cash handed over: ${AED(+r.handAmt||0)}${r.handTo?' → '+r.handTo:''}${+r.cashLeft?`\n👛 Cash still with me: ${AED(+r.cashLeft)}`:''}${r.follow?`\n\n📞 *Tenants followed up / promised:*\n${r.follow}`:''}${r.work?`\n\n🛠 *Work done:*\n${r.work}`:''}${r.issues?`\n\n⚠️ *Problems / complaints:*\n${r.issues}`:''}${r.plan?`\n\n📅 *Tomorrow:*\n${r.plan}`:''}`}
+  return`📝 *Daily work report – ${fd(r.date)}*\n👤 ${r.name||r.by}\n\n💵 *Rent collected: ${AED(tot)}*${P.length?'\n'+P.map(x=>`• ${x.u} – ${x.t}: ${AED(x.amt)} (${x.m}${x.k!=='Rent'?', '+x.k:''})`).join('\n'):'\n• Nothing collected'}${Object.keys(bm).length?'\n'+Object.entries(bm).map(([m,v])=>`${m}: ${AED(v)}`).join(' · '):''}\n\n💰 Cash handed over: ${AED(+r.handAmt||0)}${r.handTo?' → '+r.handTo:''}${+r.cashLeft?`\n👛 Cash still with me: ${AED(+r.cashLeft)}`:''}${r.follow?`\n\n📞 *Tenants followed up / promised:*\n${r.follow}`:''}${r.work?`\n\n✅ *Finished today:*\n${r.work}`:''}${r.pend?`\n\n⏳ *Still pending:*\n${r.pend}`:''}${r.issues?`\n\n⚠️ *Problems / complaints:*\n${r.issues}`:''}${r.plan?`\n\n📅 *Tomorrow:*\n${r.plan}`:''}`}
 function dayrepView(){const td=uaeToday(),me=(ROLE&&ROLE.name)||'',staff=STAFF();
   const P=staff?drPays(me,td):[],tot=P.reduce((s,x)=>s+x.amt,0),cash=P.filter(x=>x.m==='Cash').reduce((s,x)=>s+x.amt,0),bm={};P.forEach(x=>bm[x.m]=(bm[x.m]||0)+x.amt);
   const L=[...S.dayrep].filter(r=>!staff||r.by===me).sort((a,b)=>(b.at||'').localeCompare(a.at||''));
@@ -1182,11 +1182,12 @@ function dayrepView(){const td=uaeToday(),me=(ROLE&&ROLE.name)||'',staff=STAFF()
     <label class="fld"><span>Handed over to</span><select name="handTo"><option value="">—</option><option>Mohammed Rasil</option><option>Deposited in bank</option><option>Not handed over yet</option></select></label>
     <label class="fld"><span>Cash still with you (AED)</span><input name="cashLeft" type="number" step="0.01" inputmode="decimal"></label>
     <label class="fld"><span>Tenants followed up / promised to pay (name, room, date)</span><textarea name="follow" rows="3"></textarea></label>
-    <label class="fld"><span>Work done today</span><textarea name="work" rows="3" placeholder="Room shown to customer, cleaning, repair checked…"></textarea></label>
+    <label class="fld"><span>✅ Work finished today</span><textarea name="work" rows="3" placeholder="Room shown to customer, cleaning done, repair checked…"></textarea></label>
+    <label class="fld"><span>⏳ Work still pending (what and why)</span><textarea name="pend" rows="3" placeholder="AC repair in 104 – technician coming tomorrow…"></textarea></label>
     <label class="fld"><span>Problems / complaints</span><textarea name="issues" rows="2"></textarea></label>
     <label class="fld"><span>Plan for tomorrow</span><textarea name="plan" rows="2"></textarea></label>
     <button type="submit" class="btn">✅ Send report to Rasil</button></form></div>`:'';
-  const card=r=>{const tot=(r.pays||[]).reduce((s,x)=>s+x.amt,0);return`<div class="card"><h3>${fd(r.date)} · ${esc(r.name||r.by||'')}</h3><p class="sub">Rent collected <b>${AED(tot)}</b> · handed over ${AED(+r.handAmt||0)}${r.handTo?' → '+esc(r.handTo):''}${+r.cashLeft?` · <em class="bad">cash with staff ${AED(+r.cashLeft)}</em>`:''}</p><pre class="drp">${esc(drText(r))}</pre><button type="button" class="btn" data-drwa="${r.id}">💬 ${staff?'Send on WhatsApp to Rasil':'Open in WhatsApp'}</button></div>`};
+  const card=r=>{const tot=(r.pays||[]).reduce((s,x)=>s+x.amt,0);return`<div class="card"><h3>${fd(r.date)} · ${esc(r.name||r.by||'')}</h3><p class="sub">Rent collected <b>${AED(tot)}</b> · handed over ${AED(+r.handAmt||0)}${r.handTo?' → '+esc(r.handTo):''}${+r.cashLeft?` · <em class="bad">cash with staff ${AED(+r.cashLeft)}</em>`:''}${r.pend?' · '+tag('has pending work','warn'):''}</p><pre class="drp">${esc(drText(r))}</pre><button type="button" class="btn" data-drwa="${r.id}">💬 ${staff?'Send on WhatsApp to Rasil':'Open in WhatsApp'}</button></div>`};
   return form+`<div class="card"><h2>📒 ${staff?'My reports':'Staff daily reports'} (${L.length})</h2>${L.length?'':'<p class="sub">No reports yet.</p>'}</div>`+L.slice(0,40).map(card).join('')}
 document.addEventListener('submit',e=>{const f=e.target.closest('#drForm');if(!f)return;e.preventDefault();const td=uaeToday(),me=(ROLE&&ROLE.name)||'Staff',fd0=Object.fromEntries(new FormData(f).entries());
   const data={date:td,by:me,name:me,pays:drPays(me,td),...fd0,at:new Date().toISOString()};const id='dr-'+td+'-'+Date.now().toString(36);
