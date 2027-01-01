@@ -554,7 +554,7 @@ try{if(localStorage.getItem('mrc3d')==='0')document.documentElement.dataset.no3d
 <div id="bgb" aria-hidden="true"></div>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v104 · 1 Jan 2027</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="btn3d" type="button" class="hlink">🧊 3D</button> · <button id="pushbtn" type="button" class="hlink">🔔 Alerts</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v105 · 1 Jan 2027</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="btn3d" type="button" class="hlink">🧊 3D</button> · <button id="pushbtn" type="button" class="hlink">🔔 Alerts</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
@@ -1024,7 +1024,14 @@ let curDoc=null;
 function openDoc(kind,id){inRoom=false;
   IS=invState();const m=mkDoc(kind,id);if(!m){toast('Document not found');return}
   if(['invoice','due','warning','unpaid','fine'].includes(kind)&&m.x.c.bank&&!/IBAN/i.test(m.msg||'')){const owe=kind==='invoice'?+String(m.inv?.bal||0).replace(/,/g,''):(m.blocks||[]).some(b=>b.t==='h'&&b.v==='Pay by bank transfer');if(owe){const bm=bankMsg(m.x.c),s=m.msg||'',k=s.search(/\n\n(Thank you|MRC|\$\{)/);m.msg=k>0?s.slice(0,k)+bm+s.slice(k):s+bm}}
+  if(kind==='invoice'&&nyOn()&&m.msg&&!/Happy New Year/.test(m.msg)){const k=m.msg.indexOf('\n\n');m.msg=k>0?m.msg.slice(0,k+2)+NYMSG+'\n\n'+m.msg.slice(k+2):NYMSG+'\n\n'+m.msg}
   curDoc={kind,id,m};showDoc()}
+// New Year 2027 wish: added to invoice messages and the poster shared with the PDF, until 31 Jan 2027
+const NY_END='2027-01-31',NY_IMG='files/newyear-2027.jpg';
+const NYMSG='🎉 *Happy New Year 2027!*\nWishing you and your family happiness, prosperity and success in the year ahead.\n– MRC Group of Companies';
+const nyOn=()=>uaeToday()<=NY_END;let NYF=null;
+function nyLoad(){if(NYF||!nyOn())return;fetch(NY_IMG).then(r=>r.ok?r.blob():null).then(b=>{if(b)NYF=new File([b],'MRC_Happy_New_Year_2027.jpg',{type:'image/jpeg'})}).catch(()=>{})}
+nyLoad();
 function showDoc(){const {kind,m}=curDoc,a=m.x.a;
   const extra=kind==='agreement'&&a&&a.signed!=='Signed'?`<button class="btn ghost" data-sign="${a.id}">Mark as signed</button>`:(kind==='due'||kind==='warning')&&a&&afee(a)>0?`<button class="btn ghost" data-charge="${a.id}">Charge fine AED ${fmt(afee(a))} as invoice</button>`:'';
   $('#modal').innerHTML=`<div class="dvtop"><b>${esc(m.title||'Document')} · ${esc(m.no||'')}${curDoc.edited?' · <span style="color:#ffb547">edited</span>':''}</b><button class="x" id="cancel" aria-label="Close">✕</button></div><div class="dvpage"><div class="pgwrap"><div class="page">${docHTML(m)}</div></div></div><div class="dvbar"><button class="btn big" id="shr">📄 Send PDF on WhatsApp</button><a class="btn ghost wa" href="https://wa.me/${waNum(m.x.t.mobile)}?text=${encodeURIComponent(m.msg)}" target="_blank" rel="noopener">💬 Message</a><button class="btn ghost" id="dl">⬇ Save PDF</button><button class="btn ghost" id="cpy">Copy text</button><button class="btn ghost" id="edt">✏️ Edit text</button>${(kind==='invoice'||kind==='receipt')&&canWrite?`${kind==='invoice'&&(IS[curDoc.id]?.bal||0)>0.005?`<button class="btn" data-paynow="${curDoc.id}" data-amt="${IS[curDoc.id].bal}">✅ Customer paid ${fmt(IS[curDoc.id].bal)}</button><button class="btn ghost" data-paynow="${curDoc.id}" data-amt="">½ Part paid</button>`:''}<button class="btn" data-open="${kind==='invoice'?'invoices':'payments'}" data-id="${curDoc.id}">✏️ Edit ${kind==='invoice'?'invoice':'receipt'}</button><button class="btn ghost bad" data-rmdoc="${kind==='invoice'?'invoices':'payments'}" data-id="${curDoc.id}">🗑 Delete</button>`:''}${extra}</div>`;
@@ -1072,11 +1079,12 @@ function mkFile(){
 async function sharePDF(){
   const f=mkFile();if(!f)return;
   const file=new File([f.blob],f.fn,{type:f.blob.type});
+  let files=[file];if(curDoc?.kind==='invoice'&&nyOn()&&NYF&&navigator.canShare&&navigator.canShare({files:[file,NYF]}))files=[file,NYF];else nyLoad();
   if(navigator.canShare&&navigator.canShare({files:[file]})){
     // start both in the same tap: iPhone blocks share() if we wait for anything first, and WhatsApp drops the PDF when text is attached
     try{navigator.clipboard?.writeText(f.m.msg||'').catch(()=>{})}catch(e){}
-    let sh;try{sh=navigator.share({files:[file]})}catch(e){sh=Promise.reject(e)}
-    try{await sh;toast('PDF shared · message text copied – paste it in WhatsApp')}
+    let sh;try{sh=navigator.share({files})}catch(e){sh=Promise.reject(e)}
+    try{await sh;toast((files.length>1?'PDF + New Year poster shared':'PDF shared')+' · message text copied – paste it in WhatsApp')}
     catch(e){if(e.name!=='AbortError'){toast('Share failed - saving instead');saveBlob(f)}}
   }else{saveBlob(f);toast('Saved. Attach it in WhatsApp')}
 }
