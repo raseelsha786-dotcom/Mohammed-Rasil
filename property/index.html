@@ -534,7 +534,7 @@ body.lockon #bgb,body.nobg #bgb{display:none}
   <div id="main"></div>
 </main>
 <div class="ov" id="login"><div class="modal" style="max-width:420px;margin-top:8vh"><h2>MRC Properties</h2><p class="sub">Sign in to continue</p>
-<form id="lf"><label class="fld"><span>Email</span><input id="le" type="email" autocomplete="username" required></label><label class="fld" style="margin-top:10px"><span>Password</span><input id="lp" type="password" autocomplete="current-password" required></label>
+<form id="lf"><label class="fld"><span>Username or email</span><input id="le" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required></label><label class="fld" style="margin-top:10px"><span>Password</span><input id="lp" type="password" autocomplete="current-password" required></label>
 <div class="acts"><button class="btn" id="lb">Sign in</button></div><p class="sub" id="lmsg" role="status"></p></form></div></div>
 <div class="ov" id="ov"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
@@ -1818,7 +1818,7 @@ async function startSession(u){
   if(session)startSession(session.user);else{$('#login').classList.add('on');setTimeout(()=>$('#le').focus(),50)}
   $('#lf').addEventListener('submit',async e=>{e.preventDefault();e.stopPropagation();$('#lmsg').textContent='Signing in…';
     const {data,error}=await db.auth.signInWithPassword({email:(v=>v.includes('@')?v:v.toLowerCase()+'@staff.mrc-properties.app')($('#le').value.trim()),password:$('#lp').value});
-    if(error){$('#lmsg').textContent='Wrong email or password';return}$('#lmsg').textContent='';startSession(data.user)});
+    if(error){$('#lmsg').textContent='Wrong username or password';return}$('#lmsg').textContent='';startSession(data.user)});
   $('#logout').addEventListener('click',async()=>{await db.auth.signOut();try{localStorage.removeItem(LK);localStorage.removeItem(OK);localStorage.removeItem('mrc-role')}catch(_){}location.reload()});
   setInterval(()=>{if(online&&db)loadAll().catch(()=>{})},5*60*1000);
 })();
