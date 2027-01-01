@@ -555,7 +555,7 @@ try{if(localStorage.getItem('mrc3d')==='0')document.documentElement.dataset.no3d
 <div id="bgb" aria-hidden="true"></div>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v113 · 2 Jan 2027</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="btn3d" type="button" class="hlink">🧊 3D</button> · <button id="pushbtn" type="button" class="hlink">🔔 Alerts</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v114 · 2 Jan 2027</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="btn3d" type="button" class="hlink">🧊 3D</button> · <button id="pushbtn" type="button" class="hlink">🔔 Alerts</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
@@ -1158,7 +1158,7 @@ function vacView(){const R=vacRows(),now=R.filter(r=>!r.k),soon=R.filter(r=>r.k)
 function vacantView(){const R=vacRows(),td=uaeToday();
   const price=u=>{const r=+u.rent||0;if(!r)return null;const per=u.period||u.contract||'Monthly',ex=(+u.sewaFee?` + SEWA ${fmt(+u.sewaFee)}`:'')+(+u.wifiFee?` + WiFi ${fmt(+u.wifiFee)}`:'');return per==='Yearly'?`AED ${fmt(r)} / year${ex?ex+' per month':''}`:`AED ${fmt(r)}${ex} / month${ex?' = AED '+fmt(r+(+u.sewaFee||0)+(+u.wifiFee||0)):''}`};
   const last=u=>{const a=S.agreements.filter(x=>x.unit===u.id&&+x.rent).sort((p,q)=>(q.start||'').localeCompare(p.start||''))[0];return a?AED((+a.rent||0)+(+a.sewaFee||0)+(+a.wifiFee||0))+(a.period&&a.period!=='Monthly'?' '+a.period.toLowerCase():' / month'):''};
-  const inc=u=>{const L=[];const f=(k,n)=>{if(u[k]==='Included in rent')L.push(n+' included');else if(u[k]==='Tenant pays')L.push(n+' not included')};f('elec','Electricity & water');f('sew','Sewerage');f('wifi','WiFi');return L.join(' · ')};
+  const inc=u=>{const L=[];const f=(k,n,ex)=>{if(u[k]==='Included in rent')L.push(n+' included');else if(u[k]==='Tenant pays'&&!ex)L.push(n+(k==='elec'?' extra – as per usage':' not included'))};f('elec','Electricity & water');f('sew','Sewerage',+u.sewaFee);f('wifi','WiFi',+u.wifiFee);return L.join(' · ')};
   const avail=r=>r.k?'Free from '+fd(r.since):(r.u.availFrom&&r.u.availFrom>td?'Free from '+fd(r.u.availFrom):'Free now');
   const rows=R.map(r=>({...r,p:price(r.u)}));
   const bs=[...S.buildings].filter(b=>rows.some(r=>r.u.bld===b.id)).sort((a,b)=>(a.code||'').localeCompare(b.code||''));
