@@ -1,6 +1,6 @@
 // MRC Properties – offline cache. Page: network first (gets updates), fallback cache. Libraries & icons: cache first.
-const C='mrc-v107';
-const PRE=['./','index.html','icon-180.png','icon-512.png','manifest.json',
+const C='mrc-v108';
+const PRE=['./','index.html','icon-180.png','icon-512.png','manifest.json','files/newyear-2027.jpg',
  'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js'];
 const add=(c,u)=>c.add(new Request(u,{mode:u.startsWith('http')?'no-cors':'same-origin'})).catch(()=>{});

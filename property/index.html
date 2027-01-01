@@ -554,7 +554,7 @@ try{if(localStorage.getItem('mrc3d')==='0')document.documentElement.dataset.no3d
 <div id="bgb" aria-hidden="true"></div>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v107 · 1 Jan 2027</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="btn3d" type="button" class="hlink">🧊 3D</button> · <button id="pushbtn" type="button" class="hlink">🔔 Alerts</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v108 · 1 Jan 2027</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="btn3d" type="button" class="hlink">🧊 3D</button> · <button id="pushbtn" type="button" class="hlink">🔔 Alerts</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
@@ -969,7 +969,8 @@ function docHTML(m){const c=m.x.c;
 const SHEETCSS=`.sheet .gtop{display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px;padding:12px 16px;border-radius:8px;background:#fdecef;border:1.5px solid #b3123f}.sheet .gtop span{font-weight:800;font-size:13px;letter-spacing:.06em;color:#b3123f}.sheet .gtop b{font-size:20px;color:#b3123f}.sheet .bk{margin:14px 0 6px;padding:10px 14px;border:1px solid #9cc1da;border-radius:8px;background:#f3f8fc}.sheet .bk h5{margin:0 0 6px;font-size:12px;letter-spacing:.06em;color:#216b9c}.sheet .bk div{display:flex;gap:10px;font-size:12.5px;padding:2px 0}.sheet .bk span{flex:0 0 130px;color:#64748b}.sheet .bk p{margin:8px 0 0;font-size:12.5px;font-weight:600;color:#b3123f}.sheet .dimg{margin:10px 0;text-align:center;break-inside:avoid}.sheet .dimg img{max-width:100%;max-height:520px;border:1px solid #d5dde7;border-radius:6px}.sheet .dimg figcaption{font-size:12px;color:#64748b;margin-top:4px}.sheet{background:#fff;color:#1e293b;font:14px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;padding:40px 46px 34px;border-radius:3px;-webkit-text-size-adjust:100%}.sheet *{box-sizing:border-box}.sheet .dh{display:flex;gap:16px;align-items:center;background:#edf2f6;border-radius:10px 10px 0 0;border-bottom:4px solid #428ab8;padding:14px;margin:-4px -4px 16px}.sheet .lg{flex:none;width:92px;height:92px;border-radius:6px;overflow:hidden;background:#000;display:grid;place-items:center}.sheet .lg img{width:100%;height:100%;object-fit:contain}.sheet .ht{flex:1}.sheet .co{display:block;font-size:24px;font-weight:800;color:#1e293b;line-height:1.15;letter-spacing:.2px}.sheet .st{display:block;font-weight:700;color:#4b5563;margin-top:6px}.sheet .ht i{display:block;border-top:1px solid #cfd6dd;margin:6px 0}.sheet .sm{font-size:11px;color:#6b7280}.sheet h4{font:700 15px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#1e293b;margin:22px 0 8px;padding:6px 10px;background:#e8f2fa;border-left:4px solid #428ab8;border-radius:2px}.sheet h4.dk{border-color:#1e293b}.sheet .ig{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}.sheet .ig div{border-bottom:1px solid #cfd6dd;padding:6px 0 4px}.sheet .ig span{display:block;color:#6b7280;font-size:12px}.sheet .ig b{display:block;min-height:18px;font-weight:600}.sheet .th,.sheet .tt{display:flex;justify-content:space-between;background:#edf2f6;border-radius:6px;padding:12px 14px;font-size:12px}.sheet .tr,.sheet .pr,.sheet .bdue{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid #cfdde8;min-height:42px}.sheet .tt{margin-top:14px;font-size:14px}.sheet .pr{color:#4b5563;padding-inline:2px}.sheet .bdue{align-items:center;color:#216b9c;font-size:14px;border-bottom:2px solid #9cc1da;padding-inline:2px}.sheet .nt{font-size:11px;color:#6b7280;margin-top:16px}.sheet .ft{text-align:center;color:#6b7280;font-size:11px;border-top:1px solid #cfd6dd;margin-top:28px;padding-top:8px}.sheet table{width:100%;border-collapse:collapse;margin:6px 0}.sheet .kv th{width:42%;text-align:left;font-weight:700;color:#000;padding:5px 6px;border-bottom:1px solid #cfdde8;vertical-align:top}.sheet .kv td{padding:5px 6px;border-bottom:1px solid #cfdde8}.sheet .tb th{background:#edf2f6;color:#1e293b;padding:7px 6px;text-align:left;font-size:12px}.sheet .tb td{padding:6px;border-bottom:1px solid #cfdde8}.sheet .r{text-align:right}.sheet .tot{display:flex;justify-content:space-between;gap:10px;padding:6px;border-bottom:1px solid #cfdde8}.sheet .tot b{color:#216b9c;white-space:nowrap}.sheet ol{padding-left:18px;margin:4px 0}.sheet li{margin-bottom:4px}.sheet p{margin:8px 0}.sheet .sigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:26px}.sheet .sigs i{display:block;border-bottom:1px solid #333;height:38px}.sheet .sigs b,.sheet .sigs span{display:block;font-size:12px}.sheet .sigs span{color:#666}`;
 document.getElementById('shc').textContent=SHEETCSS;
 /* ---------- render a document: PDF (jsPDF) ---------- */
-function docPDF(m){
+const nyPage=(d,ny)=>{if(ny){const h=210*1671/941;d.addPage([210,h],'p');d.addImage(ny,'JPEG',0,0,210,h)}};
+function docPDF(m,ny){
   const {jsPDF}=window.jspdf,d=new jsPDF({unit:'mm',format:'a4'}),X=14,W=182,c=m.x.c;let y=14;
   const NAVY=[30,41,59],BLUE=[66,138,184],BG=[232,246,255],CARD=[237,242,246],GREY=[107,114,128],LINE=[207,214,221];
   const paint=()=>{d.setFillColor(...BG);d.rect(0,0,210,297,'F')};paint();
@@ -982,7 +983,7 @@ function docPDF(m){
   T(m.sub||('No. '+m.no+'   ·   Date '+fd(m.date)),X+39,44.8,7.5,0,GREY);
   y=64;d.setLineWidth(.2);d.setDrawColor(...LINE);
   const foot=()=>{const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setDrawColor(...LINE);d.line(X,270,X+W,270);T((c.brand||c.name)+(n>1?`   ·   ${m.no}   ·   page ${i} of ${n}`:''),105,275,8,0,GREY,'center');if(n>1&&m.title.startsWith('Tenancy'))T('Initials: Lessor ______  Tenant ______',X,281,7.5,0,GREY)}};
-  if(m.inv){const v=m.inv;
+  if(m.inv){const v=m.inv,ib=h=>{if(y+h>267){d.addPage();paint();y=20}}; // ib: next page before the footer line
     {const gt=v.grand||(+String(v.bal).replace(/,/g,'')>0?v.bal:'');if(gt){d.setFillColor(253,236,239);d.setDrawColor(179,18,63);d.setLineWidth(.5);d.roundedRect(X+1,y-6,W-1,14,2,2,'FD');d.setLineWidth(.2);T('TOTAL PAYABLE NOW',X+5,y+2.8,11,1,[179,18,63]);T('AED '+gt,X+W-5,y+3,14,1,[179,18,63],'right');y+=17}}
     T('INVOICE INFORMATION',X+1,y,11,1,NAVY);d.setDrawColor(...BLUE);d.line(X+1,y+4.5,X+W,y+4.5);y+=12;
     for(let r=0;r<v.info.length;r+=2){[0,1].forEach(k=>{const it=v.info[r+k];if(!it)return;const x0=k?X+95.5:X+1;T(it[0],x0,y,9,0,GREY);T(it[1],x0,y+6,10,1,NAVY);d.setDrawColor(...LINE);d.line(x0,y+9,x0+(k?87:87),y+9)});y+=16}
@@ -993,15 +994,15 @@ function docPDF(m){
     y+=5.5;d.setFillColor(...CARD);d.roundedRect(X+1,y,W-1,14.8,2,2,'F');T('TOTAL AMOUNT',X+5.5,y+9.2,11,1,NAVY);T('AED '+v.total,X+W-6,y+9.2,11,1,NAVY,'right');y+=14.8;
     T('Payment Received',X+2,y+9,9.5,0,[75,85,99]);T('AED '+v.paid,X+W-6,y+9,9.5,0,[75,85,99],'right');y+=13;d.setDrawColor(207,221,232);d.line(X+1,y,X+W,y);
     T('BALANCE DUE',X+2,y+9,11,1,[33,107,156]);T('AED '+v.bal,X+W-6,y+9,11,1,[33,107,156],'right');y+=13;d.setDrawColor(156,193,218);d.setLineWidth(.4);d.line(X+1,y,X+W,y);d.setLineWidth(.2);
-    if(v.grand){if(v.prev){T('Previous / other pending',X+2,y+8,9.5,1,NAVY);y+=10;(v.prevL||[]).forEach(r=>{T('•  '+r[0],X+5,y+6,9,0,[75,85,99]);T('AED '+r[1],X+W-6,y+6,9,0,[75,85,99],'right');y+=8});T('Other pending total',X+2,y+7,9.5,1,[75,85,99]);T('AED '+v.prev,X+W-6,y+7,9.5,1,[75,85,99],'right');y+=11;d.setDrawColor(207,221,232);d.line(X+1,y,X+W,y)}
-      if(v.fine){T('Late fine',X+2,y+9,9.5,0,[75,85,99]);T('AED '+v.fine,X+W-6,y+9,9.5,0,[75,85,99],'right');y+=13}
-      T('TOTAL PAYABLE NOW',X+2,y+9,11.5,1,[179,18,63]);T('AED '+v.grand,X+W-6,y+9,11.5,1,[179,18,63],'right');y+=13;d.setDrawColor(179,18,63);d.setLineWidth(.4);d.line(X+1,y,X+W,y);d.setLineWidth(.2)}
-    y+=10;const L=txt(v.note,0,W-2,{s:8});d.setTextColor(...GREY);d.text(L,X+1,y);y+=L.length*3.6+4;
-    if(v.bank&&v.bank.length&&+String(v.bal).replace(/,/g,'')>0){const pn=v.payNote?txt(v.payNote,0,W-10,{s:8.5,b:1}):[],bh=8+v.bank.length*4.6+(pn.length?pn.length*3.9+3:0);if(y+bh>282){d.addPage();y=20}
+    if(v.grand){if(v.prev){ib(18);T('Previous / other pending',X+2,y+8,9.5,1,NAVY);y+=10;(v.prevL||[]).forEach(r=>{ib(8);T('•  '+r[0],X+5,y+6,9,0,[75,85,99]);T('AED '+r[1],X+W-6,y+6,9,0,[75,85,99],'right');y+=8});ib(11);T('Other pending total',X+2,y+7,9.5,1,[75,85,99]);T('AED '+v.prev,X+W-6,y+7,9.5,1,[75,85,99],'right');y+=11;d.setDrawColor(207,221,232);d.line(X+1,y,X+W,y)}
+      if(v.fine){ib(13);T('Late fine',X+2,y+9,9.5,0,[75,85,99]);T('AED '+v.fine,X+W-6,y+9,9.5,0,[75,85,99],'right');y+=13}
+      ib(13);T('TOTAL PAYABLE NOW',X+2,y+9,11.5,1,[179,18,63]);T('AED '+v.grand,X+W-6,y+9,11.5,1,[179,18,63],'right');y+=13;d.setDrawColor(179,18,63);d.setLineWidth(.4);d.line(X+1,y,X+W,y);d.setLineWidth(.2)}
+    y+=10;const L=txt(v.note,0,W-2,{s:8});ib(L.length*3.6);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(...GREY);d.text(L,X+1,y);y+=L.length*3.6+4;
+    if(v.bank&&v.bank.length&&+String(v.bal).replace(/,/g,'')>0){const pn=v.payNote?txt(v.payNote,0,W-10,{s:8.5,b:1}):[],bh=8+v.bank.length*4.6+(pn.length?pn.length*3.9+3:0);ib(bh);
       d.setFillColor(243,248,252);d.setDrawColor(156,193,218);d.roundedRect(X+1,y,W-1,bh,2,2,'FD');T('PAY BY BANK TRANSFER',X+5,y+5.5,8.5,1,[33,107,156]);let yy=y+10.5;
       v.bank.forEach(r=>{T(r[0],X+5,yy,8.5,0,[100,116,139]);T(r[1],X+48,yy,8.5,1,NAVY);yy+=4.6});if(pn.length){d.setFont('helvetica','bold');d.setFontSize(8.5);d.setTextColor(179,18,63);d.text(pn,X+5,yy+1)}y+=bh+2}
-    if(v.img&&v.img.src){try{const im=imgData(v.img.src);if(im){foot();d.addPage();y=20;T(v.img.cap||'Utility bill',X+1,y,11,1,NAVY);y+=6;const r0=(+v.img.h||4)/(+v.img.w||3);let ww=W-2,hh=ww*r0;if(hh>250){hh=250;ww=hh/r0}d.addImage(im,'JPEG',X+1+(W-2-ww)/2,y,ww,hh)}}catch(e){}}
-    foot();return d.output('blob');
+    if(v.img&&v.img.src){try{const im=imgData(v.img.src);if(im){d.addPage();paint();y=20;T(v.img.cap||'Utility bill',X+1,y,11,1,NAVY);y+=6;const r0=(+v.img.h||4)/(+v.img.w||3);let ww=W-2,hh=ww*r0;if(hh>250){hh=250;ww=hh/r0}d.addImage(im,'JPEG',X+1+(W-2-ww)/2,y,ww,hh)}}catch(e){}}
+    foot();nyPage(d,ny);return d.output('blob');
   }
   m.blocks.forEach(b=>{
     if(b.t==='h'){brk(10);y+=2;d.setFont('helvetica','bold');d.setFontSize(10.5);d.setTextColor(...NAVY);d.text(b.v,X,y);y+=1.5;d.setDrawColor(...BLUE);d.line(X,y,X+W,y);d.setDrawColor(...LINE);y+=5}
@@ -1017,7 +1018,7 @@ function docPDF(m){
     else if(b.t==='tot'){brk(7);d.setFont('helvetica','normal');d.setFontSize(9.5);d.setTextColor(40);d.text(b.l,X+1.5,y);d.setFont('helvetica','bold');d.setTextColor(...NAVY);d.text(b.v,X+W-1.5,y,{align:'right'});y+=2;d.setDrawColor(...LINE);d.line(X,y,X+W,y);y+=4.6}
     else if(b.t==='sig'){brk(30);y+=14;const n=b.p.length,w=(W-(n-1)*8)/n;b.p.forEach((p,i)=>{const x=X+i*(w+8);d.setDrawColor(60);d.line(x,y,x+w,y);d.setFont('helvetica','bold');d.setFontSize(8.5);d.setTextColor(20);d.text(d.splitTextToSize(p[0],w),x,y+4);d.setFont('helvetica','normal');d.setTextColor(90);d.text(d.splitTextToSize((p[1]||'')+'  ·  Signature & date',w),x,y+8)});d.setDrawColor(...LINE);y+=16}
   });
-  foot();return d.output('blob');
+  foot();nyPage(d,ny);return d.output('blob');
 }
 const waNum=s=>{let n=String(s||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);if(n.startsWith('0'))n='971'+n.slice(1);if(n.length===9&&n.startsWith('5'))n='971'+n;return n};
 let curDoc=null;
@@ -1025,16 +1026,16 @@ function openDoc(kind,id){inRoom=false;
   IS=invState();const m=mkDoc(kind,id);if(!m){toast('Document not found');return}
   if(['invoice','due','warning','unpaid','fine'].includes(kind)&&m.x.c.bank&&!/IBAN/i.test(m.msg||'')){const owe=kind==='invoice'?+String(m.inv?.bal||0).replace(/,/g,''):(m.blocks||[]).some(b=>b.t==='h'&&b.v==='Pay by bank transfer');if(owe){const bm=bankMsg(m.x.c),s=m.msg||'',k=s.search(/\n\n(Thank you|MRC|\$\{)/);m.msg=k>0?s.slice(0,k)+bm+s.slice(k):s+bm}}
   if(kind==='invoice'&&nyOn()&&m.msg&&!/Happy New Year/.test(m.msg)){const k=m.msg.indexOf('\n\n');m.msg=k>0?m.msg.slice(0,k+2)+NYMSG+'\n\n'+m.msg.slice(k+2):NYMSG+'\n\n'+m.msg}
-  curDoc={kind,id,m};showDoc()}
-// New Year 2027 wish: added to invoice messages and the poster shared with the PDF, until 31 Jan 2027
+  nyLoad();curDoc={kind,id,m};showDoc()}
+// New Year 2027 wish: added to invoice messages; the poster is the last page of the invoice PDF and has its own send button, until 31 Jan 2027
 const NY_END='2027-01-31',NY_IMG='files/newyear-2027.jpg';
 const NYMSG='🎉 *Happy New Year 2027!*\nWishing you and your family happiness, prosperity and success in the year ahead.\n– MRC Group of Companies';
-const nyOn=()=>uaeToday()<=NY_END;let NYF=null;
-function nyLoad(){if(NYF||!nyOn())return;fetch(NY_IMG).then(r=>r.ok?r.blob():null).then(b=>{if(b)NYF=new File([b],'MRC_Happy_New_Year_2027.jpg',{type:'image/jpeg'})}).catch(()=>{})}
+const nyOn=()=>uaeToday()<=NY_END;let NYF=null,NYD='',nyAsk=0;
+function nyLoad(){if(NYF||!nyOn())return;fetch(NY_IMG).then(r=>r.ok?r.blob():null).then(b=>{if(!b)return;NYF=new File([b],'MRC_Happy_New_Year_2027.jpg',{type:'image/jpeg'});const fr=new FileReader();fr.onload=()=>{NYD=fr.result};fr.readAsDataURL(b)}).catch(()=>{})}
 nyLoad();
 function showDoc(){const {kind,m}=curDoc,a=m.x.a;
   const extra=kind==='agreement'&&a&&a.signed!=='Signed'?`<button class="btn ghost" data-sign="${a.id}">Mark as signed</button>`:(kind==='due'||kind==='warning')&&a&&afee(a)>0?`<button class="btn ghost" data-charge="${a.id}">Charge fine AED ${fmt(afee(a))} as invoice</button>`:'';
-  $('#modal').innerHTML=`<div class="dvtop"><b>${esc(m.title||'Document')} · ${esc(m.no||'')}${curDoc.edited?' · <span style="color:#ffb547">edited</span>':''}</b><button class="x" id="cancel" aria-label="Close">✕</button></div><div class="dvpage"><div class="pgwrap"><div class="page">${docHTML(m)}</div></div></div><div class="dvbar"><button class="btn big" id="shr">📄 Send PDF on WhatsApp</button><a class="btn ghost wa" href="https://wa.me/${waNum(m.x.t.mobile)}?text=${encodeURIComponent(m.msg)}" target="_blank" rel="noopener">💬 Message</a><button class="btn ghost" id="dl">⬇ Save PDF</button><button class="btn ghost" id="cpy">Copy text</button><button class="btn ghost" id="edt">✏️ Edit text</button>${(kind==='invoice'||kind==='receipt')&&canWrite?`${kind==='invoice'&&(IS[curDoc.id]?.bal||0)>0.005?`<button class="btn" data-paynow="${curDoc.id}" data-amt="${IS[curDoc.id].bal}">✅ Customer paid ${fmt(IS[curDoc.id].bal)}</button><button class="btn ghost" data-paynow="${curDoc.id}" data-amt="">½ Part paid</button>`:''}<button class="btn" data-open="${kind==='invoice'?'invoices':'payments'}" data-id="${curDoc.id}">✏️ Edit ${kind==='invoice'?'invoice':'receipt'}</button><button class="btn ghost bad" data-rmdoc="${kind==='invoice'?'invoices':'payments'}" data-id="${curDoc.id}">🗑 Delete</button>`:''}${extra}</div>`;
+  $('#modal').innerHTML=`<div class="dvtop"><b>${esc(m.title||'Document')} · ${esc(m.no||'')}${curDoc.edited?' · <span style="color:#ffb547">edited</span>':''}</b><button class="x" id="cancel" aria-label="Close">✕</button></div><div class="dvpage"><div class="pgwrap"><div class="page">${docHTML(m)}</div></div>${kind==='invoice'&&nyOn()?`<img src="${NY_IMG}" alt="Happy New Year 2027 poster" width="941" height="1671" style="display:block;width:calc(100% - 24px);max-width:794px;height:auto;margin:12px auto 0">`:''}</div><div class="dvbar"><button class="btn big" id="shr">📄 Send PDF on WhatsApp</button>${kind==='invoice'&&nyOn()?'<button class="btn ghost" id="nyshr">🎉 Poster</button>':''}<a class="btn ghost wa" href="https://wa.me/${waNum(m.x.t.mobile)}?text=${encodeURIComponent(m.msg)}" target="_blank" rel="noopener">💬 Message</a><button class="btn ghost" id="dl">⬇ Save PDF</button><button class="btn ghost" id="cpy">Copy text</button><button class="btn ghost" id="edt">✏️ Edit text</button>${(kind==='invoice'||kind==='receipt')&&canWrite?`${kind==='invoice'&&(IS[curDoc.id]?.bal||0)>0.005?`<button class="btn" data-paynow="${curDoc.id}" data-amt="${IS[curDoc.id].bal}">✅ Customer paid ${fmt(IS[curDoc.id].bal)}</button><button class="btn ghost" data-paynow="${curDoc.id}" data-amt="">½ Part paid</button>`:''}<button class="btn" data-open="${kind==='invoice'?'invoices':'payments'}" data-id="${curDoc.id}">✏️ Edit ${kind==='invoice'?'invoice':'receipt'}</button><button class="btn ghost bad" data-rmdoc="${kind==='invoice'?'invoices':'payments'}" data-id="${curDoc.id}">🗑 Delete</button>`:''}${extra}</div>`;
   $('#ov').classList.add('on','doc');$('#ov').scrollTop=0;cur=null;fitPage();setTimeout(fitPage,60);
 }
 function fitPage(){const w=$('.dvpage'),p=$('.page');if(!w||!p)return;const W=794,sc=Math.min(1,(w.clientWidth-24)/W);p.style.transform=`scale(${sc})`;const pw=p.parentElement;pw.style.width=W*sc+'px';pw.style.height=Math.ceil(p.offsetHeight*sc)+'px';
@@ -1072,19 +1073,23 @@ function imgData(s){return s&&!s.startsWith('data:')?IMGC[s]||'':s}
 function preloadImgs(){[...S.assets,...S.bills].forEach(x=>{const s=x.photo;if(!s||s.startsWith('data:')||IMGC[s]!==undefined)return;IMGC[s]='';fetch(s).then(r=>r.ok?r.blob():null).then(b=>{if(!b)return;const fr=new FileReader();fr.onload=()=>{IMGC[s]=fr.result};fr.readAsDataURL(b)}).catch(()=>{})})}
 function mkFile(){
   const m=curDoc?.m;if(!m)return null;const name=(m.file+'_'+(m.x.t.name||'')).replace(/[^A-Za-z0-9_-]+/g,'_').replace(/_+$/,'');
-  if(window.jspdf){try{const b=docPDF(m);return{m,blob:b instanceof Blob?b:new Blob([b],{type:'application/pdf'}),fn:name+'.pdf'}}catch(e){toast('PDF error: '+(e.message||e)+' – saving printable page')}}
+  if(window.jspdf){try{const b=docPDF(m,curDoc.kind==='invoice'&&nyOn()?NYD:'');return{m,blob:b instanceof Blob?b:new Blob([b],{type:'application/pdf'}),fn:name+'.pdf'}}catch(e){toast('PDF error: '+(e.message||e)+' – saving printable page')}}
   toast('PDF tool not loaded (offline?) - saving printable page');
   return{m,blob:new Blob([`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(m.no)}</title><style>body{margin:0;background:#fff}${SHEETCSS}@page{size:A4;margin:12mm}</style></head><body>${docHTML(m)}</body></html>`],{type:'text/html'}),fn:name+'.html'}
 }
+const nyWait=()=>{if(curDoc?.kind!=='invoice'||!nyOn()||NYD||nyAsk)return false;nyAsk=1;nyLoad();toast('New Year poster is loading – tap again');return true};
+async function shareNY(){if(!NYF){nyLoad();toast('New Year poster is loading – tap again');return}
+  if(navigator.canShare&&navigator.canShare({files:[NYF]})){try{await navigator.share({files:[NYF]})}catch(e){if(e.name!=='AbortError')saveBlob({blob:NYF,fn:NYF.name})}}else{saveBlob({blob:NYF,fn:NYF.name});toast('Poster saved. Attach it in WhatsApp')}}
 async function sharePDF(){
+  if(nyWait())return;
   const f=mkFile();if(!f)return;
   const file=new File([f.blob],f.fn,{type:f.blob.type});
-  let files=[file];if(curDoc?.kind==='invoice'&&nyOn()&&NYF&&navigator.canShare&&navigator.canShare({files:[file,NYF]}))files=[file,NYF];else nyLoad();
+  const files=[file],ny=curDoc?.kind==='invoice'&&nyOn()&&!!NYD;
   if(navigator.canShare&&navigator.canShare({files:[file]})){
     // start both in the same tap: iPhone blocks share() if we wait for anything first, and WhatsApp drops the PDF when text is attached
     try{navigator.clipboard?.writeText(f.m.msg||'').catch(()=>{})}catch(e){}
     let sh;try{sh=navigator.share({files})}catch(e){sh=Promise.reject(e)}
-    try{await sh;toast((files.length>1?'PDF + New Year poster shared':'PDF shared')+' · message text copied – paste it in WhatsApp')}
+    try{await sh;toast((ny?'PDF with New Year poster shared':'PDF shared')+' · message text copied – paste it in WhatsApp')}
     catch(e){if(e.name!=='AbortError'){toast('Share failed - saving instead');saveBlob(f)}}
   }else{saveBlob(f);toast('Saved. Attach it in WhatsApp')}
 }
@@ -1094,7 +1099,7 @@ function saveBlob(f){
   const a=document.createElement('a');a.href=u;a.download=f.fn;a.rel='noopener';if(ios)a.target='_blank';document.body.appendChild(a);a.click();a.remove()
   setTimeout(()=>URL.revokeObjectURL(u),60000)
 }
-function download(){const f=mkFile();if(f){saveBlob(f);toast('PDF ready: '+f.fn)}}
+function download(){if(nyWait())return;const f=mkFile();if(f){saveBlob(f);toast('PDF ready: '+f.fn)}}
 
 function stats(bid){
   const B=x=>bid==='all'||x===bid;
@@ -1742,6 +1747,7 @@ document.addEventListener('click',e=>{
   if(g('a.wa')||(g('a.btn')&&g('[data-doc]')))return;
   if(el=g('#dl')){download()}
   else if(g('#shr')){sharePDF()}
+  else if(g('#nyshr')){shareNY()}
   else if(el=g('[data-chqdep]')){e.stopPropagation();const k=by('cheques',el.dataset.chqdep);if(k){const st=el.dataset.st||'Deposited';write({op:'set',c:'cheques',id:k.id,data:{...k,status:st,...(st==='Deposited'?{depDate:uaeToday()}:{clrDate:uaeToday()})}},'🏦 Cheque marked '+st.toLowerCase());render()}}
   else if(el=g('[data-pmode]')){pmode=el.dataset.pmode;render()}
   else if(el=g('[data-accb]')){accB=el.dataset.accb||null;if(!accB&&bsel!=='all'){bsel='all'}render();scrollTo(0,0)}
