@@ -150,7 +150,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .tabs button[aria-selected=true] i{filter:none;opacity:1}
 .wrap{padding-bottom:150px}
 /* floating add button */
-body:has(#ov.on) #add{display:none}#add{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:39;min-height:52px;padding:0 20px;border-radius:26px;box-shadow:0 8px 22px rgba(201,162,39,.35);font-size:15px}
+body:has(#ov.on) #add{display:none}#add{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom) - var(--vgap,0px));z-index:39;min-height:52px;padding:0 20px;border-radius:26px;box-shadow:0 8px 22px rgba(201,162,39,.35);font-size:15px}
 .bar{gap:8px}
 /* calmer cards */
 .kpis{gap:10px}
@@ -519,7 +519,7 @@ body.lockon #bgb,body.nobg #bgb{display:none}
 <div id="bgb" aria-hidden="true"></div>
 <header class="band">
   <div class="top">
-    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v101 · 1 Jan 2027</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button> · <button id="pushbtn" type="button" class="hlink">🔔 Alerts</button></small></div>
+    <div class="brand"><h1>MRC Properties</h1><small><span id="appv">v102 · 1 Jan 2027</span> · <button id="upd" type="button" class="hlink">⟳ Update</button> · <button id="palbtn" type="button" class="hlink">🎨 Colour</button> · <button id="pushbtn" type="button" class="hlink">🔔 Alerts</button></small></div>
     <div class="hr"><div class="conn" id="conn"><i></i><span>Connecting…</span></div><button class="hlink" id="logout" hidden>Sign out</button></div>
   </div>
   <nav class="chips" id="chips" aria-label="Building"></nav>
@@ -1228,7 +1228,7 @@ function remAlert(){try{const td=uaeToday(),E=remEvents(1).filter(e=>e.d<=td&&e.
   const go=()=>{document.removeEventListener('pointerdown',go,true);try{const C=new(window.AudioContext||window.webkitAudioContext)();[0,0.35,0.7].forEach(t=>{const o=C.createOscillator(),g=C.createGain();o.type='sine';o.frequency.value=t===0.35?1320:880;g.gain.setValueAtTime(0.0001,C.currentTime+t);g.gain.exponentialRampToValueAtTime(0.5,C.currentTime+t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,C.currentTime+t+0.3);o.connect(g);g.connect(C.destination);o.start(C.currentTime+t);o.stop(C.currentTime+t+0.32)})}catch(e){}
     if(navigator.vibrate)navigator.vibrate([200,100,200]);try{localStorage.setItem(k,'1')}catch(e){}};
   document.addEventListener('pointerdown',go,true);
-  const bar=document.createElement('div');bar.id='rembar';bar.innerHTML=`🔔 <b>${n} thing${n>1?'s':''} late / due today</b> – tap to see`;bar.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:90;background:linear-gradient(135deg,#b91c1c,#7f1020);animation:fup .4s ease both;color:#fff;padding:12px 14px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:15px';
+  const bar=document.createElement('div');bar.id='rembar';bar.innerHTML=`🔔 <b>${n} thing${n>1?'s':''} late / due today</b> – tap to see`;bar.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px - var(--vgap,0px));z-index:90;background:linear-gradient(135deg,#b91c1c,#7f1020);animation:fup .4s ease both;color:#fff;padding:12px 14px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:15px';
   bar.onclick=()=>{bar.remove();tab='reminders';render()};(function sh(){if(document.getElementById('splash'))return setTimeout(sh,500);setTimeout(()=>{document.body.appendChild(bar);setTimeout(()=>bar.remove(),9000)},400)})()}catch(e){}}
 let stMon='';
 function stmtView(){const td=uaeToday(),m=stMon||td.slice(0,7),f=m+'-01',t=m+'-31',B=S.buildings.filter(b=>inB(b.id)).map(b=>b.id),mL=new Date(f+'T00:00:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'});
@@ -1858,9 +1858,15 @@ window.mrcLock=function(cb){onok=cb;pin='';dots();if(stored()){mode='enter';msg(
 var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>5*60*1000&&!document.getElementById('splash')&&!L.classList.contains('on')){window.mrcLock(null)}});
 })();</script>
 <script>(function(){var t=document.getElementById('tabs'),vv=window.visualViewport;if(!t)return;
-function fix(){t.style.top='';t.style.bottom=''}
+/* iPhone home-screen app: after the keyboard closes iOS can leave the fixed area short. Measure it and push the bar and background down to the real screen bottom. */
+var ios=/iP(hone|od)/.test(navigator.userAgent),sa=navigator.standalone===true,pr=null;
+function gap(){if(!ios||!sa||document.body.classList.contains('kbd'))return 0;
+  if(!pr){pr=document.createElement('div');pr.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:1px;visibility:hidden;pointer-events:none';document.body.appendChild(pr)}
+  var land=innerWidth>Math.min(screen.width,screen.height)+1,H=land?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height),g=Math.round(H-pr.getBoundingClientRect().bottom);return g>80&&g<H*.7?g:0}
+function fix(){var g=gap(),v=g?-g+'px':'';t.style.top='';t.style.bottom=v;var bg=document.getElementById('bgb');if(bg)bg.style.bottom=v;document.documentElement.style.setProperty('--vgap',g+'px');
+  var av=document.getElementById('appv');if(av){av.textContent=av.textContent.replace(/ · fix \d+$/,'')+(g?' · fix '+g:'')}}
 function kb(){var a=document.activeElement,on=a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(checkbox|radio|button|submit|file|range|color|month|date)$/.test(a.type||'');document.body.classList.toggle('kbd',!!on)}
-document.addEventListener('focusin',function(){kb();fix()});document.addEventListener('focusout',function(){setTimeout(function(){kb();window.scrollTo(window.scrollX,window.scrollY);fix();setTimeout(fix,350)},120)});
+document.addEventListener('focusin',function(){kb();fix()});document.addEventListener('focusout',function(){setTimeout(function(){kb();var y=window.scrollY;window.scrollTo(0,y+1);requestAnimationFrame(function(){window.scrollTo(0,y);fix()});setTimeout(fix,350);setTimeout(fix,900)},120)});
 if(vv){vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix)}addEventListener('resize',fix);addEventListener('scroll',fix,{passive:true});addEventListener('orientationchange',function(){setTimeout(fix,350)});addEventListener('pageshow',fix);document.addEventListener('visibilitychange',function(){setTimeout(fix,200)});window.__tabfix=fix;fix();setTimeout(fix,500)})();</script>
 <script>(function(){var PUB='BGJexkoEUU8iC7GCVFU_NSGvxIFhcj9AS-AUZRFVFuKqdQ0U368txYASwFHAUPqf_7-h0g6fLKl7ErazItn2800',FN='https://mcmgkkvmuuuemtdijqam.supabase.co/functions/v1/mrc-push';
 function u8(b){var p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
